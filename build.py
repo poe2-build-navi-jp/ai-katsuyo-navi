@@ -127,6 +127,24 @@ h1{letter-spacing:.02em}
 @media (max-width:640px){main{padding-top:28px}.hero-visual{grid-template-columns:1fr}.hero-visual div{min-height:180px}.hero-visual .hv-side{min-height:140px}}
 
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.card,.cta-box,details{animation:rise .7s both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}}
+
+/* 実績バンド */
+.proof{max-width:none;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:28px;padding:28px;margin:30px 0;box-shadow:0 24px 50px rgb(60 48 28/.10)}
+.proof .proof-kicker{font-size:11px;font-weight:900;letter-spacing:.28em;color:var(--accent2);text-transform:uppercase}
+.proof h2{border:0;padding:0;margin:8px 0 6px}
+.proof h2::before{content:""}
+.proof .proof-lead{color:#45413a;margin:0 0 20px}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proof-stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.proof-stat b{display:block;font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.2rem);line-height:1.15;color:var(--accent)}
+.proof-stat span{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:6px;line-height:1.6}
+.proof-flex{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:22px}
+.proof-flex img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+.proof figcaption{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.7}
+.proof ul{margin:0;padding-left:20px}.proof li{margin:8px 0}
+.cta-proof{display:block;margin-top:14px;font-size:13px;font-weight:700;color:#d8cfba;line-height:1.8}
+.value-note{display:block;font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.75}
+@media (max-width:640px){.proof{padding:22px 18px}.proof-grid{grid-template-columns:1fr 1fr}.proof-flex{grid-template-columns:1fr}}
 """
 
 JS_CTA = """
@@ -420,8 +438,42 @@ GUIDES = [
 ]
 GUIDES += NEW10_1 + NEW10_2 + NEW10_3 + LONG_1 + LONG_2 + LONG_3
 
+PROOF_LINE = "運営者の実測：noteフォロワー48人でも、直近1ヶ月PV42,936・売上8,820円・購入13件（11月4件／12月9件）。この導線と型を、有料記事で手順まで公開しています。"
+
 def cta_box(key, campaign, text):
-    return f'<div class="cta-box"><p>{text}</p>{note_link(key,campaign)}</div>'
+    return f'<div class="cta-box"><p>{text}</p><span class="cta-proof">{PROOF_LINE}</span>{note_link(key,campaign)}</div>'
+
+def proof_band(campaign, with_image=False):
+    img = ""
+    if with_image:
+        img = ('<figure style="margin:0"><img src="/jisseki-ga4.jpg" alt="運営サイトのアクセス実績。12月のアクティブユーザー23,670、前月比+1165.78%、リアルタイム145" loading="lazy">'
+               '<figcaption>運営サイトのアクセス実績（2026年12月19日時点）。12月のアクティブユーザー23,670、前月比+1165.78%。撮影時点のリアルタイムは145でした。</figcaption></figure>')
+    body = f"""<section class="proof" aria-label="運営者の実績">
+      <p class="proof-kicker">実績を先に公開します</p>
+      <h2>フォロワー48人でも、検索から売れました。</h2>
+      <p class="proof-lead">2026年9月7日にnoteを始め、11月に初売上。フォロワーを増やす前に、検索で困って来た読者が詰まった節の直後へ有料記事の導線を置く形に直した結果が、下の数字です。有料記事では、この導線の置き場所・無料部分の切り方・依頼文の型を、自分の記事にそのまま当てはめられる手順で公開しています。</p>
+      <div class="proof-grid">
+        <div class="proof-stat"><b>48人</b><span>noteフォロワー<br>少なくても購入は起きました</span></div>
+        <div class="proof-stat"><b>42,936</b><span>直近1ヶ月のPV<br>入口は検索です</span></div>
+        <div class="proof-stat"><b>8,820円</b><span>直近1ヶ月の売上<br>値下げではなく導線で作りました</span></div>
+        <div class="proof-stat"><b>13件</b><span>購入件数<br>11月4件／12月9件と増えています</span></div>
+      </div>"""
+    if with_image:
+        body += f"""<div class="proof-flex"><div>
+        <ul>
+          <li><strong>買うのはフォロワーではなく、困っている検索読者です。</strong>無料記事は詰まりの言葉で検索から来てもらい、詰まった節の直後に有料記事へつなぎます。</li>
+          <li><strong>無料部分は判断材料まで、手順の本体は有料へ。</strong>全部説明すると買う理由が消えます。切り方の実例を有料記事に入れています。</li>
+          <li><strong>価格は階段で決めます。</strong>入口¥500で最初の1本、本編¥980で仕組み化、全体像は実録¥9,800。値下げに頼らない並べ方です。</li>
+        </ul>
+        {note_link("jitsuroku", campaign)}
+        <p style="margin-top:14px"><a href="/note-guide/">困りごと別に有料記事を選ぶ（有料記事ガイド）</a></p>
+        </div>{img}</div>"""
+    else:
+        body += f"""<p style="margin-top:20px">この数字を作った導線の置き場所と無料部分の切り方は、実録の有料部分に手順まで入れています。まずは入口¥500から、自分の記事に当てはめてください。</p>
+        {note_link("jitsuroku", campaign)}
+        <p style="margin-top:14px"><a href="/note-guide/">困りごと別に有料記事を選ぶ（有料記事ガイド）</a></p>"""
+    body += "</section>"
+    return body
 
 CLUSTERS = [
  ["privacy-line","privacy-company","confidential-line","learning-off","fake-app","checklist-submit"],
@@ -474,6 +526,7 @@ def build():
       "生成AIの使い方を初心者・スマホ向けに解説。ChatGPT・Gemini・Claudeの始め方、仕事での活用、Excel・返信文・要約・個人情報の線引きを、コピペできる依頼文つきで紹介します。",
       f"""<h1>生成AIの使い方【初心者・スマホ】ChatGPT・Gemini・Claudeの始め方と仕事活用</h1><p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
       <p class="lead">答え：生成AIはスマホの無料版から始められます。大きな使い方を覚えるより、仕事で「詰まった瞬間」の解決を積む方が速く身につきます。このサイトは、業務別の詰まり解決ガイドと、その場で使える無料道具の置き場です。</p>
+      {proof_band("top-proof", with_image=True)}
       <div class="hero-visual" aria-hidden="true"><div class="hv-main"><small>Start with your phone</small><strong>スマホの無料版から、<br>仕事の詰まりを解く。</strong><span>ChatGPT・Gemini・Claudeを、目的で使い分ける入口ガイド</span></div><div class="hv-side"><small>Free tools</small><strong>依頼文と<br>送る前チェック</strong><span>登録不要・ブラウザ内だけで使えます</span></div></div>
       <h2>まず使う道具（無料・登録不要）</h2><div class="cards">
       <div class="card"><a href="/tools/prompt-maker/">依頼文メーカー</a><p>業務と相手・目的を選ぶと、コピペ用プロンプトが組み上がります。</p></div>
@@ -603,19 +656,24 @@ def build():
     urls.append(page("/note-guide/","有料記事ガイド｜どれを買えばいいか",
       "note有料記事の階段ガイド。入口¥500×2からMuse活用完全ガイド¥980、実録¥9,800までの選び方。",
       f"""<h1>有料記事ガイド</h1><p class="meta">最終確認日：{DATE}</p>
-      <p class="lead">答え：困りごとが1つなら入口¥500、AI活用を仕組みにしたいなら¥980、サイト運営の全体像が欲しいなら実録¥9,800です。</p>
-      <div class="table-wrap"><table><tr><th>困りごと</th><th>記事</th></tr>
-      <tr><td>個人情報を入れていいか分からない</td><td>{note_link("privacy","note-guide")}</td></tr>
-      <tr><td>依頼文が毎回外れる・型が欲しい</td><td>{note_link("onegai","note-guide")}</td></tr>
-      <tr><td>AI活用を仕組みとして回したい</td><td>{note_link("muse","note-guide")}</td></tr>
-      <tr><td>専門サイト構築・運営の全体像が欲しい</td><td>{note_link("jitsuroku","note-guide")}</td></tr></table></div>
+      <p class="lead">答え：困りごとが1つなら入口¥500、AI活用を仕組みにしたいなら¥980、サイト運営の全体像が欲しいなら実録¥9,800です。無料ガイドは入口の判断材料、有料記事は自分の仕事・記事にそのまま当てはめる手順と型です。</p>
+      {proof_band("note-guide-proof", with_image=True)}
+      <h2>困りごと別に選んでください</h2>
+      <div class="table-wrap"><table><tr><th>困りごと</th><th>記事と、買うと手に入るもの</th></tr>
+      <tr><td>個人情報を入れていいか分からない</td><td>{note_link("privacy","note-guide")}<span class="value-note">入れていい情報・ダメな情報の線引きを、送る前に自分で判定できる形で持ち帰れます。無料ガイドの「組み合わせで特定される」話の先、実務の判定手順が本体です。</span></td></tr>
+      <tr><td>依頼文が毎回外れる・型が欲しい</td><td>{note_link("onegai","note-guide")}<span class="value-note">業務別のお願い文10選を、空欄を埋めるだけで使える形で持ち帰れます。毎回ゼロから考える時間を、型のコピーに置き換えるための1本です。</span></td></tr>
+      <tr><td>AI活用を仕組みとして回したい</td><td>{note_link("muse","note-guide")}<span class="value-note">単発の相談から、調査・作成・確認まで任せる仕組みへの移し方が本体です。サイト・記事・道具づくりを実際に回している運営の手順をまとめています。</span></td></tr>
+      <tr><td>専門サイト構築・運営の全体像が欲しい</td><td>{note_link("jitsuroku","note-guide")}<span class="value-note">フォロワー48人・直近1ヶ月PV42,936・売上8,820円を作った導線、無料部分の切り方、価格の階段まで、数字の裏側を全部公開しています。自分のnote・サイトに当てはめるための全体像です。</span></td></tr></table></div>
+      <h2>迷ったら入口¥500から</h2>
+      <p>最初から全部買う必要はありません。今いちばん詰まっている困りごとの入口1本を買い、自分の仕事・記事に当てはめてください。型が1つ回り始めると、次の困りごとも同じ手順で解けるようになります。</p>
       <p>無料記事は{note_link("magazine","note-guide")}にまとまっています。メンバーシップの案内もnote側にあります。</p>""",
       faq=[("入口の2本はどちらからですか？","個人情報が不安ならプライバシー、依頼文が外れるならお願い文からどうぞ。")]))
     urls.append(page("/about/","運営について｜AI活用ナビ",
       "AI活用ナビの運営情報。オカピ研究所が、スマホでAIを使う人の詰まり解決ガイドと道具を公開しています。",
       f"""<h1>運営について</h1><p class="meta">最終確認日：{DATE}</p>
       <p>AI活用ナビは、オカピ研究所が運営する、スマホで仕事・暮らしにAIを使う人のためのガイドと道具のサイトです。</p>
-      <p>方針：答えを先頭に置く、コピペできる依頼文を添える、料金・機能は確認日と出典を明記する、順位や成果を保証しない。</p>
+      <p>方針：答えを先頭に置く、コピペできる依頼文を添える、料金・機能は確認日と出典を明記する。</p>
+      {proof_band("about-proof", with_image=True)}
       <p>無料記事と有料記事は{note_link("magazine","about")}にあります。</p>"""))
     # sitemap / robots / feed
     sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -627,7 +685,7 @@ def build():
     open(os.path.join(OUT,"feed.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>AI活用ナビ</title><link>{BASE}/</link><description>詰まり解決ガイド</description>{items}</channel></rss>')
     # icons / verification files (assets/ -> site root)
     assets_dir = os.path.join(os.path.dirname(__file__), "assets")
-    for name in ("favicon.ico","favicon-32x32.png","favicon-16x16.png","apple-touch-icon.png","icon-512.png","googlee07fe73b9f8e1428.html"):
+    for name in ("favicon.ico","favicon-32x32.png","favicon-16x16.png","apple-touch-icon.png","icon-512.png","googlee07fe73b9f8e1428.html","jisseki-ga4.jpg"):
         src = os.path.join(assets_dir, name)
         if os.path.exists(src): shutil.copyfile(src, os.path.join(OUT, name))
     print(len(urls),"pages")

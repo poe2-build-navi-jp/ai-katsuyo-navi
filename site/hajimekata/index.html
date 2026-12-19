@@ -108,6 +108,24 @@ h1{letter-spacing:.02em}
 @media (max-width:640px){main{padding-top:28px}.hero-visual{grid-template-columns:1fr}.hero-visual div{min-height:180px}.hero-visual .hv-side{min-height:140px}}
 
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.card,.cta-box,details{animation:rise .7s both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}}
+
+/* 実績バンド */
+.proof{max-width:none;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:28px;padding:28px;margin:30px 0;box-shadow:0 24px 50px rgb(60 48 28/.10)}
+.proof .proof-kicker{font-size:11px;font-weight:900;letter-spacing:.28em;color:var(--accent2);text-transform:uppercase}
+.proof h2{border:0;padding:0;margin:8px 0 6px}
+.proof h2::before{content:""}
+.proof .proof-lead{color:#45413a;margin:0 0 20px}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proof-stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.proof-stat b{display:block;font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.2rem);line-height:1.15;color:var(--accent)}
+.proof-stat span{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:6px;line-height:1.6}
+.proof-flex{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:22px}
+.proof-flex img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+.proof figcaption{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.7}
+.proof ul{margin:0;padding-left:20px}.proof li{margin:8px 0}
+.cta-proof{display:block;margin-top:14px;font-size:13px;font-weight:700;color:#d8cfba;line-height:1.8}
+.value-note{display:block;font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.75}
+@media (max-width:640px){.proof{padding:22px 18px}.proof-grid{grid-template-columns:1fr 1fr}.proof-flex{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "AI活用のはじめ方｜初心者はこの順番で", "description": "ChatGPT・Gemini・Claudeをスマホで始める順番。無料で試す、型を作る、上限に当たったら有料を検討する階段。", "url": "https://ai-katsuyo-navi.pages.dev/hajimekata/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どのAIから始めればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "普段使うサービスに近いものからで構いません。Gmail中心ならGemini、文章仕事中心ならClaude、汎用ならChatGPTが入口になります。"}}]}]</script>
 </head><body>
@@ -120,9 +138,9 @@ h1{letter-spacing:.02em}
       <tr><td>2</td><td>うまくいった依頼文を型にして保存する</td><td>1週間</td></tr>
       <tr><td>3</td><td>業務別の詰まりガイドで型を増やす</td><td>1か月</td></tr>
       <tr><td>4</td><td>無料版の上限に週に何度も当たるなら有料を検討</td><td>そのとき</td></tr></table></div>
-      <div class="cta-box"><p>型の作り方の本体は、noteの入口記事にまとめています。</p><a class="cta" data-cta="onegai" href="https://note.com/fresh_okapi3816/n/n0a0c4b2a9a64?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=hajimekata" target="_blank" rel="noopener">AIへのお願い文10選（¥500）</a></div>
+      <div class="cta-box"><p>型の作り方の本体は、noteの入口記事にまとめています。</p><span class="cta-proof">運営者の実測：noteフォロワー48人でも、直近1ヶ月PV42,936・売上8,820円・購入13件（11月4件／12月9件）。この導線と型を、有料記事で手順まで公開しています。</span><a class="cta" data-cta="onegai" href="https://note.com/fresh_okapi3816/n/n0a0c4b2a9a64?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=hajimekata" target="_blank" rel="noopener">AIへのお願い文10選（¥500）</a></div>
       <h2>次に読む</h2><p><a href="/hikaku/">AI比較</a>／<a href="/guides/">詰まり解決ガイド</a>／<a href="/tools/prompt-maker/">依頼文メーカー</a></p>
-      <div class="cta-box"><p>仕組みとして回す段階の本編はこちらです。</p><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=hajimekata" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div></main>
+      <div class="cta-box"><p>仕組みとして回す段階の本編はこちらです。</p><span class="cta-proof">運営者の実測：noteフォロワー48人でも、直近1ヶ月PV42,936・売上8,820円・購入13件（11月4件／12月9件）。この導線と型を、有料記事で手順まで公開しています。</span><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=hajimekata" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div></main>
 <footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：2026年12月19日</p>
 <p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／<a class="cta" data-cta="magazine" href="https://note.com/fresh_okapi3816/m/m942e5eb12af0?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener">noteマガジン「AI活用」</a></p>
 <p>料金・機能は各社の公式ページで申し込み前にご確認ください。順位や成果を保証するものではありません。</p></footer>
