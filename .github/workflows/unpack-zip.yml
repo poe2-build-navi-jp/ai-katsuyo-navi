@@ -1,0 +1,45 @@
+name: unpack-zip-once
+on:
+  push:
+    branches: [gemunao]
+    paths: ["ai-katsuyo-navi.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gemunao
+      - name: Unpack and replace all files
+        run: |
+          set -eux
+          test -f ai-katsuyo-navi.zip
+          rm -rf /tmp/unpacked && mkdir -p /tmp/unpacked
+          unzip -q ai-katsuyo-navi.zip -d /tmp/unpacked
+          SRC=/tmp/unpacked
+          entries=$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$entries" -eq 1 ]; then
+            only=$(find "$SRC" -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ] && [ ! -d "$SRC/site" ]; then
+              SRC="$only"
+            fi
+          fi
+          ls -la "$SRC"
+          test -d "$SRC/site"
+          html_count=$(find "$SRC/site" -name '*.html' | wc -l)
+          echo "html_count=$html_count"
+          test "$html_count" -eq 121
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          rm -f ai-katsuyo-navi.zip .github/workflows/unpack-zip.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          test "$(find site -name '*.html' | wc -l)" -eq 121
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "121ページ版へ全体置き換え（zip展開）"
+          git push origin HEAD:gemunao
