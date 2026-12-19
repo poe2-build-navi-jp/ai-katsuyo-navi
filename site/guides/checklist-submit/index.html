@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提出前の「うっかり」をAIに潰させる｜抜け漏れチェックリストの作り方｜AI活用ナビ</title>
+<meta name="description" content="提出・送信前の抜け漏れをAIに点検させる手順。チェックリスト化と、直す場所の指定方法。">
+<link rel="canonical" href="https://ai-katsuyo-navi.pages.dev/guides/checklist-submit/">
+<meta property="og:title" content="提出前の「うっかり」をAIに潰させる｜抜け漏れチェックリストの作り方｜AI活用ナビ">
+<meta property="og:description" content="提出・送信前の抜け漏れをAIに点検させる手順。チェックリスト化と、直す場所の指定方法。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ai-katsuyo-navi.pages.dev/guides/checklist-submit/">
+<style>
+:root{--ink:#20302a;--paper:#fbf7ee;--green:#14532d;--coral:#e4572e;--mustard:#e9b44c;--card:#fff;--mut:#5c6b62;--line:#e5dcc8}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{overflow-wrap:anywhere;margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+header.site{background:var(--green);color:#fff;padding:14px 16px}header.site a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+header.site small{display:block;font-weight:400;font-size:12px;opacity:.85}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+nav.top a{color:var(--green);text-decoration:none;font-size:14px;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.4;margin:8px 0 12px}h2{font-size:21px;border-left:6px solid var(--mustard);padding-left:10px;margin:34px 0 10px}
+h3{font-size:17px;margin:22px 0 6px}.lead{background:#fff;border:2px solid var(--green);border-radius:14px;padding:14px 16px;font-weight:700}
+.meta{color:var(--mut);font-size:13px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.card a{color:var(--green);font-weight:800;text-decoration:none}
+.card p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+pre.prompt{background:#20302a;color:#f5efdd;padding:14px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.cta-box{background:#fff7e8;border:1px dashed var(--coral);border-radius:14px;padding:14px 16px;margin:24px 0}
+a.cta{display:inline-block;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.table-wrap{overflow-x:auto}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}footer.site{background:#20302a;color:#e8e2d2;padding:24px 16px;font-size:13px}
+footer.site a{color:#f2c879}label{display:block;font-weight:700;margin:14px 0 4px}
+select,textarea,input[type=text]{width:100%;padding:10px;border:1px solid #cbbfa3;border-radius:10px;font-size:16px;background:#fff}
+button.act{background:var(--green);color:#fff;border:0;font-weight:800;padding:12px 20px;border-radius:999px;font-size:16px;margin-top:16px;cursor:pointer}
+.warn{background:#fdeceb;border:1px solid #e8a09a;border-radius:12px;padding:12px 14px}.ok{background:#e9f5ec;border:1px solid #9fc7aa;border-radius:12px;padding:12px 14px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "提出前の「うっかり」をAIに潰させる｜抜け漏れチェックリストの作り方", "description": "提出・送信前の抜け漏れをAIに点検させる手順。チェックリスト化と、直す場所の指定方法。", "url": "https://ai-katsuyo-navi.pages.dev/guides/checklist-submit/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AIの点検でミスはゼロになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ゼロにはなりません。人の目と組み合わせる前提で、見落としを減らす道具です。"}}, {"@type": "Question", "name": "観点リストは何個が目安ですか？", "acceptedAnswer": {"@type": "Answer", "text": "5〜8個が回しやすい目安です。増やしすぎると点検自体が雑になります。"}}, {"@type": "Question", "name": "社外秘の文章を点検させていいですか？", "acceptedAnswer": {"@type": "Answer", "text": "所属先のルールが優先です。許可がない場合は、固有名詞を伏せてから渡してください。"}}]}]</script>
+</head><body>
+<header class="site"><a href="/">AI活用ナビ</a><small>スマホで仕事・暮らしにAIを使う人の、詰まり解決ガイドと道具｜オカピ研究所</small></header>
+<nav class="top"><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
+<main><h1>提出前の「うっかり」をAIに潰させる｜抜け漏れチェックリストの作り方</h1><p class="meta">最終確認日：2026年12月19日｜運営：オカピ研究所</p><p class="lead">答え：提出物は「観点リスト」を渡して点検させてください。AIは探すのが得意で、判断は自分が握る、が正しい分担です。</p><h2>「確認して」だけでは、観点がぶれます</h2><p>宛先・金額・期限・添付・誤字など、見る場所をリストで渡してください。観点が固定されると、毎回同じ品質で点検できます。</p><div class="cta-box"><p>この先の具体的な手順と型は、noteの有料記事にまとめています。まずは入口の1本からどうぞ。</p><a class="cta" data-cta="privacy" href="https://note.com/fresh_okapi3816/n/n11670ff2a832?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=checklist-submit" target="_blank" rel="noopener">AIに入れていい情報・ダメな情報（¥500）</a></div><h2>指摘は場所つきで出させてください</h2><p>『3行目の金額』のように場所を特定させると、直す作業が速くなります。直すかどうかは自分で決めてください。</p><h2>リストは事故のたびに育ててください</h2><p>一度やらかしたミスは、観点リストに1行足します。自分の弱点専用のチェックリストが一番効きます。</p><h2>コピペできる依頼文</h2><pre class="prompt">次の文章を提出前に点検してください。観点はこの5つです。
+1）宛先・名前の間違い 2）金額・日付の不一致 3）添付やリンクの言及と実物のずれ 4）誤字・変換ミス 5）失礼に当たる表現
+指摘は場所と理由を添えて、直すかどうかは私が決めます。
+
+（ここに文章）</pre><p>依頼文は<a href="/tools/prompt-maker/">依頼文メーカー</a>でも業務別に組み立てられます。送る前には<a href="/tools/before-send-check/">送る前チェック</a>で個人情報の混入を点検してください。</p><h2>よくある質問</h2><details><summary>AIの点検でミスはゼロになりますか？</summary><p>ゼロにはなりません。人の目と組み合わせる前提で、見落としを減らす道具です。</p></details><details><summary>観点リストは何個が目安ですか？</summary><p>5〜8個が回しやすい目安です。増やしすぎると点検自体が雑になります。</p></details><details><summary>社外秘の文章を点検させていいですか？</summary><p>所属先のルールが優先です。許可がない場合は、固有名詞を伏せてから渡してください。</p></details><div class="cta-box"><p>AI活用を仕組みとして回したい方は、末尾のこちらが本編です。</p><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=checklist-submit" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div><p><a href="/guides/">詰まり解決ガイド一覧へ戻る</a>／<a href="/note-guide/">有料記事ガイド</a></p></main>
+<footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：2026年12月19日</p>
+<p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／<a class="cta" data-cta="magazine" href="https://note.com/fresh_okapi3816/m/m942e5eb12af0?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener">noteマガジン「AI活用」</a></p>
+<p>料金・機能は各社の公式ページで申し込み前にご確認ください。順位や成果を保証するものではありません。</p></footer>
+
+<script>
+document.querySelectorAll('a[data-cta]').forEach(function(a){a.addEventListener('click',function(){
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:'note_cta_click',cta:a.dataset.cta,page:location.pathname});
+  if(typeof gtag==='function'){gtag('event','note_cta_click',{cta:a.dataset.cta,page_path:location.pathname});}
+});});
+</script>
+</body></html>

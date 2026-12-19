@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>依頼文メーカー｜業務別プロンプトを組み立てる｜AI活用ナビ</title>
+<meta name="description" content="業務・相手・目的を選ぶと、コピペ用AI依頼文が組み上がる無料道具。登録不要、ブラウザ内で完結します。">
+<link rel="canonical" href="https://ai-katsuyo-navi.pages.dev/tools/prompt-maker/">
+<meta property="og:title" content="依頼文メーカー｜業務別プロンプトを組み立てる｜AI活用ナビ">
+<meta property="og:description" content="業務・相手・目的を選ぶと、コピペ用AI依頼文が組み上がる無料道具。登録不要、ブラウザ内で完結します。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ai-katsuyo-navi.pages.dev/tools/prompt-maker/">
+<style>
+:root{--ink:#20302a;--paper:#fbf7ee;--green:#14532d;--coral:#e4572e;--mustard:#e9b44c;--card:#fff;--mut:#5c6b62;--line:#e5dcc8}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{overflow-wrap:anywhere;margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+header.site{background:var(--green);color:#fff;padding:14px 16px}header.site a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+header.site small{display:block;font-weight:400;font-size:12px;opacity:.85}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+nav.top a{color:var(--green);text-decoration:none;font-size:14px;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.4;margin:8px 0 12px}h2{font-size:21px;border-left:6px solid var(--mustard);padding-left:10px;margin:34px 0 10px}
+h3{font-size:17px;margin:22px 0 6px}.lead{background:#fff;border:2px solid var(--green);border-radius:14px;padding:14px 16px;font-weight:700}
+.meta{color:var(--mut);font-size:13px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.card a{color:var(--green);font-weight:800;text-decoration:none}
+.card p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+pre.prompt{background:#20302a;color:#f5efdd;padding:14px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.cta-box{background:#fff7e8;border:1px dashed var(--coral);border-radius:14px;padding:14px 16px;margin:24px 0}
+a.cta{display:inline-block;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.table-wrap{overflow-x:auto}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}footer.site{background:#20302a;color:#e8e2d2;padding:24px 16px;font-size:13px}
+footer.site a{color:#f2c879}label{display:block;font-weight:700;margin:14px 0 4px}
+select,textarea,input[type=text]{width:100%;padding:10px;border:1px solid #cbbfa3;border-radius:10px;font-size:16px;background:#fff}
+button.act{background:var(--green);color:#fff;border:0;font-weight:800;padding:12px 20px;border-radius:999px;font-size:16px;margin-top:16px;cursor:pointer}
+.warn{background:#fdeceb;border:1px solid #e8a09a;border-radius:12px;padding:12px 14px}.ok{background:#e9f5ec;border:1px solid #9fc7aa;border-radius:12px;padding:12px 14px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "依頼文メーカー｜業務別プロンプトを組み立てる", "description": "業務・相手・目的を選ぶと、コピペ用AI依頼文が組み上がる無料道具。登録不要、ブラウザ内で完結します。", "url": "https://ai-katsuyo-navi.pages.dev/tools/prompt-maker/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "入力内容は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "サーバーには送りません。組み立てはブラウザ内だけで行います。"}}]}]</script>
+</head><body>
+<header class="site"><a href="/">AI活用ナビ</a><small>スマホで仕事・暮らしにAIを使う人の、詰まり解決ガイドと道具｜オカピ研究所</small></header>
+<nav class="top"><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
+<main><h1>依頼文メーカー</h1><p class="meta">無料・登録不要｜入力内容はサーバーに送りません</p>
+      <p class="lead">答え：業務と相手・目的を選ぶと、そのままAIに貼れる依頼文が組み上がります。</p>
+      <label>業務</label><select id="job"><option>返信文の下書き</option><option>要約</option><option>Excelの式の相談</option><option>メモの表変換</option><option>提出前チェック</option><option>比較・選び方</option><option>壁打ち・相談</option></select>
+      <label>相手（誰に向けたものか）</label><input type="text" id="who" placeholder="例：取引先の担当者、関係は良好">
+      <label>目的（一番伝えたい・得たいこと）</label><input type="text" id="why" placeholder="例：期限の変更をお願いする">
+      <label>条件・譲れないこと</label><input type="text" id="cond" placeholder="例：来週金曜まで、金額は変えない">
+      <label>出力の形</label><select id="form"><option>箇条書き</option><option>表</option><option>短文（300字以内）</option><option>そのまま使える文面</option></select>
+      <button class="act" id="make">依頼文を作る</button>
+      <h2>できあがり</h2><pre class="prompt" id="out">ここに依頼文が出ます。</pre>
+      <button class="act" id="copy">コピーする</button>
+      <script>
+      var templates={'返信文の下書き':'返信文の下書きを作ってください。相手が断りやすい一文も入れてください。元のメールは最後に貼ります（個人情報は消してあります）。',
+      '要約':'要約してください。金額・期限・担当者・固有名詞は必ず残し、「決まったこと」「検討中」「宿題」に分けてください。原文にないことは足さないでください。',
+      'Excelの式の相談':'Excelの式の相談です。表の見出しとサンプル、使っている式、出ている結果、本来の結果を最後に貼ります。原因を切り分ける順番で直し方を教えてください。',
+      'メモの表変換':'メモを表に変換してください。列は固定し、分からない欄は空欄にして推測で埋めないでください。タブ区切りで出してください。',
+      '提出前チェック':'提出前に点検してください。観点は、宛先・名前、金額・日付の不一致、添付やリンクのずれ、誤字、失礼な表現です。指摘は場所と理由を添えてください。',
+      '比較・選び方':'候補を比べてください。観点は表の列にし、各候補の向いていない理由も必ず書いてください。価格や仕様は公式で確認すべき点として分けてください。',
+      '壁打ち・相談':'壁打ち相手になってください。まず私の案の弱点を3つ、次に改善案を2つ、最後に私が決めるべき質問を1つ出してください。賛成だけの返事は不要です。'};
+      document.getElementById('make').onclick=function(){
+        var j=document.getElementById('job').value,w=document.getElementById('who').value||'（未入力）',
+        y=document.getElementById('why').value||'（未入力）',c=document.getElementById('cond').value||'（特になし）',
+        f=document.getElementById('form').value;
+        document.getElementById('out').textContent='情報が足りなければ、先に質問してください。\n相手：'+w+'\n目的：'+y+'\n条件：'+c+'\n出力の形：'+f+'\n依頼：'+templates[j]+'\n\n（ここに元の文章・表・メールを貼る。個人情報は消す）';
+      };
+      document.getElementById('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);this.textContent='コピーしました';};
+      </script>
+      <div class="cta-box"><p>業務別の型10選の本体は、noteの入口記事にあります。</p><a class="cta" data-cta="onegai" href="https://note.com/fresh_okapi3816/n/n0a0c4b2a9a64?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=tool-prompt-maker" target="_blank" rel="noopener">AIへのお願い文10選（¥500）</a></div>
+      <div class="cta-box"><p>仕組みとして回す本編はこちらです。</p><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=tool-prompt-maker" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div></main>
+<footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：2026年12月19日</p>
+<p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／<a class="cta" data-cta="magazine" href="https://note.com/fresh_okapi3816/m/m942e5eb12af0?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener">noteマガジン「AI活用」</a></p>
+<p>料金・機能は各社の公式ページで申し込み前にご確認ください。順位や成果を保証するものではありません。</p></footer>
+
+<script>
+document.querySelectorAll('a[data-cta]').forEach(function(a){a.addEventListener('click',function(){
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:'note_cta_click',cta:a.dataset.cta,page:location.pathname});
+  if(typeof gtag==='function'){gtag('event','note_cta_click',{cta:a.dataset.cta,page_path:location.pathname});}
+});});
+</script>
+</body></html>
