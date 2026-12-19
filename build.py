@@ -198,15 +198,78 @@ h1{letter-spacing:.02em}
 .proof-stat span{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:6px;line-height:1.6}
 .proof-flex{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:22px}
 .proof-flex img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+/* 読者心理：直感で分かる入口（2026-12-19） */
+h1 .h1-sub{display:block;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:clamp(1rem,.95rem + .5vw,1.25rem);font-weight:800;line-height:1.6;color:var(--accent);letter-spacing:.01em;margin-top:14px;max-width:26em}
+.lead .lead-answer{display:block;font-weight:900;font-size:1.12em;line-height:1.75;margin-bottom:8px}
+.now-choice{max-width:none;margin:26px 0 6px}
+.now-choice>p{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--accent2);margin:0 0 12px}
+.now-choice .cards{margin:0}
+.card a .card-sub{display:block;font-size:13.5px;font-weight:800;color:var(--accent);margin-top:7px;line-height:1.6}
+.card.choice{min-height:132px}
+.card.choice a{font-size:19px}
 .proof figcaption{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.7}
 .proof ul{margin:0;padding-left:20px}.proof li{margin:8px 0}
 .cta-proof{display:block;margin-top:14px;font-size:13px;font-weight:700;color:#d8cfba;line-height:1.8}
 .value-note{display:block;font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.75}
 @media (max-width:640px){.proof{padding:22px 18px}.proof-grid{grid-template-columns:1fr 1fr}.proof-flex{grid-template-columns:1fr}}
+
+/* パンくずリスト */
+.breadcrumb{max-width:none;font-size:12.5px;line-height:1.6;color:var(--mut);margin:0 0 6px}
+.breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;list-style:none;margin:0;padding:0}
+.breadcrumb li{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.breadcrumb li+li::before{content:"›";color:#b3a888;font-weight:900}
+.breadcrumb a{color:var(--mut);text-decoration:none;font-weight:700;white-space:nowrap}
+.breadcrumb a:hover{color:var(--accent);text-decoration:underline}
+.breadcrumb [aria-current="page"]{color:var(--ink);font-weight:800}
+.breadcrumb + h1{margin-top:14px}
+
+/* メインメニュー（目的別グループ） */
+nav.top{display:block}
+.menu-toggle{display:none}
+.menu-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;background:rgb(255 253 248/.78);border:1px solid var(--line);border-radius:20px;padding:10px 16px;box-shadow:0 10px 30px rgb(60 48 28/.06)}
+.menu-group{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px}
+.menu-group>span{font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--accent2);margin-right:2px;white-space:nowrap}
+.menu-group a{white-space:nowrap}
+.menu-group a.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.menu-group a.active-section{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.menu-group a.menu-cta{background:#f0d48a;border-color:#e2c877;color:var(--ink);font-weight:900}
+.menu-group a.menu-cta:hover{background:var(--ink);color:#fff}
+.menu-group a.menu-cta.active{background:var(--ink);color:#f0d48a}
+
+/* フッターメニュー */
+.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:26px 0 8px;padding-top:24px;border-top:1px solid rgb(244 239 230/.18)}
+.footer-nav h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;color:#f0d48a}
+.footer-nav ul{list-style:none;margin:0;padding:0}
+.footer-nav li{margin:4px 0}
+.footer-nav a{text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+
+@media (max-width:640px){
+.breadcrumb ol{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.breadcrumb ol::-webkit-scrollbar{display:none}
+.breadcrumb li{white-space:nowrap}
+.breadcrumb [aria-current="page"]{max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.top{overflow:visible}
+.menu-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 18px;background:rgb(255 253 248/.9);border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px;font-weight:900;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 30px rgb(60 48 28/.07)}
+.menu-toggle .bars{display:inline-flex;flex-direction:column;gap:4px}
+.menu-toggle .bars i{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+.menu-toggle[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-panel{display:none;margin-top:8px;padding:14px 16px;border-radius:20px}
+.menu-panel.open{display:block}
+.menu-group{display:block;padding:8px 0}
+.menu-group+.menu-group{border-top:1px dashed var(--line)}
+.menu-group>span{display:block;margin:0 0 7px}
+.menu-group a{display:inline-flex;margin:0 4px 6px 0;padding:8px 13px}
+}
 """
 
 JS_CTA = """
 <script>
+(function(){var b=document.querySelector('.menu-toggle'),p=document.getElementById('menu-panel');
+if(b&&p){b.addEventListener('click',function(){var open=p.classList.toggle('open');
+b.setAttribute('aria-expanded',open?'true':'false');});}})();
 document.querySelectorAll('a[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   window.dataLayer=window.dataLayer||[];
   window.dataLayer.push({event:'note_cta_click',cta:a.dataset.cta,page:location.pathname});
@@ -215,11 +278,155 @@ document.querySelectorAll('a[data-cta]').forEach(function(a){a.addEventListener(
 </script>
 """
 
-def page(path, title, desc, body, faq=None):
+# メインメニュー（目的別グループ。副業の導線を先頭に置く）
+MENU_GROUPS = [
+ ("始める", [("/fukugyo/", "AI副業ロードマップ"), ("/hajimekata/", "はじめ方")]),
+ ("稼ぐ・売る", [("/guides/", "詰まり解決ガイド"), ("/note-guide/", "有料記事ガイド")]),
+ ("比べる・選ぶ", [("/hikaku/", "AI比較"), ("/ryokin/", "料金の選び方")]),
+ ("無料道具", [("/tools/", "道具一覧"), ("/tools/prompt-maker/", "依頼文メーカー"), ("/tools/before-send-check/", "送る前チェック")]),
+ ("サイト案内", [("/updates/", "今週の変更点"), ("/about/", "運営について")]),
+]
+
+def menu_html(path):
+    groups = []
+    for label, links in MENU_GROUPS:
+        anchors = []
+        for href, text in links:
+            cls = []
+            if href == "/note-guide/":
+                cls.append("menu-cta")
+            aria = ""
+            if path == href:
+                cls.append("active")
+                aria = ' aria-current="page"'
+            elif href in ("/guides/", "/tools/") and path.startswith(href):
+                cls.append("active-section")
+            class_attr = f' class="{" ".join(cls)}"' if cls else ""
+            anchors.append(f'<a href="{href}"{class_attr}{aria}>{text}</a>')
+        groups.append(f'<div class="menu-group"><span>{label}</span>{"".join(anchors)}</div>')
+    return ('<nav class="top" aria-label="メインメニュー">'
+            '<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel">'
+            '<span>メニュー</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
+            f'<div class="menu-panel" id="menu-panel">{"".join(groups)}</div></nav>')
+
+def footer_nav_html():
+    groups = []
+    for label, links in MENU_GROUPS:
+        items = "".join(f'<li><a href="{href}">{text}</a></li>' for href, text in links)
+        groups.append(f'<div><h3>{label}</h3><ul>{items}</ul></div>')
+    return f'<nav class="footer-nav" aria-label="フッターメニュー">{"".join(groups)}</nav>'
+
+# パンくずリスト（表示＋BreadcrumbList構造化データ）
+PAGE_LABELS = {
+ "/fukugyo/": "AI副業ロードマップ",
+ "/hajimekata/": "はじめ方",
+ "/hikaku/": "AI比較",
+ "/ryokin/": "料金の選び方",
+ "/guides/": "詰まり解決ガイド",
+ "/tools/": "無料道具",
+ "/tools/prompt-maker/": "依頼文メーカー",
+ "/tools/before-send-check/": "送る前チェック",
+ "/updates/": "今週の変更点",
+ "/note-guide/": "有料記事ガイド",
+ "/about/": "運営について",
+}
+
+def breadcrumb_items(path, title):
+    home = ("ホーム", "/")
+    if path == "/":
+        return [home]
+    if path.startswith("/guides/") and path != "/guides/":
+        short = title.split("｜")[0].strip()
+        return [home, ("詰まり解決ガイド", "/guides/"), (short, path)]
+    if path.startswith("/tools/") and path != "/tools/":
+        return [home, ("無料道具", "/tools/"), (PAGE_LABELS.get(path, title), path)]
+    if path == "/hajimekata/":
+        return [home, ("AI副業ロードマップ", "/fukugyo/"), ("はじめ方", path)]
+    return [home, (PAGE_LABELS.get(path, title.split("｜")[0].strip()), path)]
+
+def breadcrumb_html(items):
+    lis = []
+    for i, (name, href) in enumerate(items):
+        if i == len(items) - 1:
+            lis.append(f'<li><span aria-current="page">{html.escape(name)}</span></li>')
+        else:
+            lis.append(f'<li><a href="{href}">{html.escape(name)}</a></li>')
+    return f'<nav class="breadcrumb" aria-label="パンくずリスト"><ol>{"".join(lis)}</ol></nav>'
+
+def breadcrumb_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": name,
+                                 "item": BASE + href} for i, (name, href) in enumerate(items)]}
+
+def split_title(title):
+    if "｜" in title:
+        a,b = title.split("｜",1)
+        return a.strip(), b.strip()
+    return title.strip(), ""
+def h1_html(title, sub=""):
+    main, auto = split_title(title)
+    sub = sub or auto
+    return f"<h1>{html.escape(main)}" + (f'<span class="h1-sub">{html.escape(sub)}</span>' if sub else "") + "</h1>"
+def lead_html(lead):
+    text = lead[3:] if lead.startswith("答え：") else lead
+    # 最初の一文だけを大きく：読者はまず結論1文で「読む価値」を判断する
+    idx = text.find("。")
+    if 0 < idx < 90:
+        return f'<p class="lead"><span class="lead-answer">{html.escape(text[:idx+1])}</span>{html.escape(text[idx+1:])}</p>'
+    return f'<p class="lead">{html.escape(text)}</p>'
+def card_html(slug, title, desc=""):
+    main, sub = split_title(title)
+    first = desc.split("。")[0] + "。" if desc else ""
+    sub_html = f'<span class="card-sub">{html.escape(sub)}</span>' if sub else ""
+    desc_html = f"<p>{html.escape(first)}</p>" if first else ""
+    return f'<div class="card"><a href="/guides/{slug}/">{html.escape(main)}{sub_html}</a>{desc_html}</div>'
+def now_choice(items):
+    cards = "".join(f'<div class="card choice"><a href="{href}">{html.escape(label)}<span class="card-sub">{html.escape(sub)}</span></a></div>' for label,sub,href in items)
+    return f'<section class="now-choice" aria-label="今の状態から選ぶ"><p>今の自分に近いものから、1つだけ選んでください</p><div class="cards">{cards}</div></section>'
+
+# 見出し画像（OG画像）：文字は詰まりの一言だけ。情報量を詰め込まない
+OG_PALETTES = [((13,92,77),(247,241,227),(201,162,39)),((25,24,23),(247,241,227),(200,80,46)),
+               ((244,239,230),(25,24,23),(13,92,77)),((200,80,46),(255,253,248),(240,212,138))]
+def make_og(slug, title):
+    from PIL import Image, ImageDraw, ImageFont
+    main, sub = split_title(title)
+    # 長い主文は読者の言葉の核だけ残す（括弧内・後半の説明を落とす）
+    hook = main.split("（")[0].strip()
+    bg, fg, accent = OG_PALETTES[sum(slug.encode()) % len(OG_PALETTES)]
+    img = Image.new("RGB",(1200,630),bg); d = ImageDraw.Draw(img)
+    font_path = os.path.expanduser("~/.local/share/fonts/ZenMaruGothic-900.ttf")
+    sub_font = ImageFont.truetype(font_path, 40)
+    small_font = ImageFont.truetype(font_path, 34)
+    # 折り返し：1行最大11文字目安、最大3行
+    lines=[]; cur=""
+    for ch in hook:
+        cur+=ch
+        if len(cur)>=11 and ch not in "、。・ー":
+            lines.append(cur); cur=""
+    if cur: lines.append(cur)
+    lines=lines[:3]
+    size = 92 if max(len(x) for x in lines)<=9 else 78
+    font = ImageFont.truetype(font_path, size)
+    d.rectangle([0,0,26,630], fill=accent)
+    d.ellipse([930,-170,1330,230], outline=accent, width=3)
+    d.ellipse([990,-110,1270,170], outline=accent, width=2)
+    y = 300 - (len(lines)*int(size*1.28))//2
+    for line in lines:
+        d.text((84,y), line, font=font, fill=fg); y += int(size*1.28)
+    if sub:
+        d.rectangle([88,y+18,88+72,y+26], fill=accent)
+        d.text((84,y+44), sub[:26], font=sub_font, fill=fg)
+    d.text((84,548), "AI活用ナビ｜オカピ研究所", font=small_font, fill=accent)
+    out_dir = os.path.join(OUT,"og"); os.makedirs(out_dir, exist_ok=True)
+    img.save(os.path.join(out_dir, slug+".jpg"), quality=88)
+    return f"/og/{slug}.jpg"
+
+def page(path, title, desc, body, faq=None, og_slug=None):
     url = BASE + path
     ld = [{"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":url,
            "dateModified":"2026-12-19","author":{"@type":"Organization","name":"オカピ研究所",
-           "sameAs":["https://note.com/fresh_okapi3816","https://note.com/fresh_okapi3816/m/m942e5eb12af0"]}}]
+           "sameAs":["https://note.com/fresh_okapi3816","https://note.com/fresh_okapi3816/m/m942e5eb12af0"]}},
+          breadcrumb_ld(breadcrumb_items(path, title))]
     if faq:
         ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
             {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})
@@ -238,13 +445,15 @@ def page(path, title, desc, body, faq=None):
 <meta property="og:title" content="{html.escape(title)}｜AI活用ナビ">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}{make_og(og_slug or (path.strip(chr(47)).replace(chr(47),chr(45)) or chr(116)+chr(111)+chr(112)), title)}"><meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head><body>
 <header class="site"><a href="/">AI活用ナビ</a><small>AIで稼ぐ・副業を始める人のガイド<br>オカピ研究所</small></header>
-<nav class="top"><a href="/fukugyo/">AI副業ロードマップ</a><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
-<main>{body}</main>
+{menu_html(path)}
+<main>{breadcrumb_html(breadcrumb_items(path, title))}{body}</main>
 <footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：{DATE}</p>
+{footer_nav_html()}
 <p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／{note_link('magazine','footer')}</p>
 <p>料金・機能は各社の公式ページで申し込み前にご確認ください。順位や成果を保証するものではありません。</p></footer>
 {JS_CTA}</body></html>"""
@@ -564,8 +773,8 @@ def guide_body(g):
     faq = list(faq) + list(extra_faq)
     toc_items = "".join(f'<li><a href="#s{i+1}">{h}</a></li>' for i,(h,b) in enumerate(all_sections))
     toc_items += '<li><a href="#prompt">コピペできる依頼文</a></li><li><a href="#faq">よくある質問</a></li>'
-    parts=[f"<h1>{title}</h1>",f'<p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>',
-           f'<p class="lead">{lead}</p>',
+    parts=[h1_html(title),f'<p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>',
+           lead_html(lead),
            f'<nav class="toc"><strong>目次</strong><ol>{toc_items}</ol></nav>']
     for i,(h,b) in enumerate(all_sections):
         parts.append(f'<h2 id="s{i+1}">{h}</h2><p>{b}</p>')
@@ -578,25 +787,27 @@ def guide_body(g):
         parts.append(f"<details><summary>{q}</summary><p>{a}</p></details>")
     parts.append(note_free_section(slug))
     titles = {x[0]: x[1] for x in GUIDES}
-    rel = "".join(f'<div class="card"><a href="/guides/{r}/">{titles[r]}</a></div>' for r in related_slugs(slug))
+    rel = "".join(card_html(r, titles[r]) for r in related_slugs(slug))
     parts.append(f"<h2>関連ガイド</h2><div class=\"cards\">{rel}</div>")
     parts.append(cta_box("muse", slug, "副業を単発で終わらせず、AI活用を仕組みとして回したい方は、末尾のこちらが本編です。"))
+    parts.append(cta_box("jitsuroku", slug, "フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。noteやサイトで稼ぐ道を本気で作る方はこちらです。"))
     parts.append('<p><a href="/guides/">詰まり解決ガイド一覧へ戻る</a>／<a href="/note-guide/">有料記事ガイド</a></p>')
     return "".join(parts)
 
 def cards_for(slugs):
     by = {g[0]: g for g in GUIDES}
-    return "".join(f'<div class="card"><a href="/guides/{by[x][0]}/">{by[x][1]}</a><p>{by[x][2]}</p></div>' for x in slugs if x in by)
+    return "".join(card_html(by[x][0], by[x][1], by[x][2]) for x in slugs if x in by)
 
 def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     urls=[]
-    cards="".join(f'<div class="card"><a href="/guides/{g[0]}/">{g[1]}</a><p>{g[2]}</p></div>' for g in GUIDES)
+    cards="".join(card_html(g[0], g[1], g[2]) for g in GUIDES)
     urls.append(page("/","AI副業の始め方【初心者・スマホ】生成AIの使い方とnoteで稼ぐ手順",
       "AI副業を初心者・スマホで始める手順。生成AIの使い方、見本づくり、提案文、note有料記事の売り方まで、フォロワー48人で月PV42,936・売上8,820円の実測をもとに、コピペできる依頼文つきで解説します。",
-      f"""<h1>AI副業の始め方【初心者・スマホ】生成AIの使い方とnoteで稼ぐ手順</h1><p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
-      <p class="lead">答え：AIで稼ぐ入口は、スマホの無料版で「見本を3本作り、提案文で最初の1件を取る」か「noteの無料記事から有料記事へ送る導線を作る」ことです。道具への課金やフォロワー集めより先に、この順番を固定してください。このサイトは、AI副業を始めたい人のための手順・型・実測の置き場です。収益を保証するものではありません。</p>
+      f"""{h1_html("AI副業、何から始めればいいですか？","スマホで最初の1件を取る順番を、実測つきで公開しています")}<p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
+      {lead_html("「AIで稼ぎたいけど、何を売ればいいか分からない」——その状態から始めるためのサイトです。やることは2つだけです。見本を3本作って最初の1件を取るか、noteの無料記事から有料記事へ送る導線を作るか。道具への課金とフォロワー集めは後で構いません。収益は保証しませんが、フォロワー48人で売上8,820円を作った順番は全部公開しています。")}
+      {now_choice([("まだ何も始めていない","最初の30日の順番はこちら","/fukugyo/"),("応募しても通らない・稼げない","直すのは応募数ではなく見本と提案文です","/guides/sidejob-first-job/"),("noteの有料記事が売れない","導線の置き場所と無料部分を直します","/guides/note-urenai/")])}
       {proof_band("top-proof", with_image=True)}
       <div class="hero-visual" aria-hidden="true"><div class="hv-main"><small>AI side job roadmap</small><strong>見本3本と提案文で、<br>最初の1件を取りにいく。</strong><span>スマホ・無料版から始めるAI副業の順番を、実測つきで公開しています</span></div><div class="hv-side"><small>note monetization</small><strong>フォロワー48人でも<br>検索から売れました</strong><span>導線の置き場所と無料部分の切り方が本体です</span></div></div>
       <h2>AI副業は、この順番で始めてください</h2>
@@ -627,8 +838,9 @@ def build():
            ("AI副業でどれくらい稼げますか？","保証はできません。当サイト運営者の実測はフォロワー48人・直近1ヶ月PV42,936・売上8,820円・購入13件です。見本と導線の質で大きく変わります。")]))
     urls.append(page("/fukugyo/","AI副業ロードマップ｜最初の1件とnote販売までの順番【初心者・スマホ】",
       "AI副業を初心者・スマホで始めるロードマップ。分野選び、見本3本、提案文、納品前の確認、note有料記事の導線までを順番に解説。実測数字つき。",
-      f"""<h1>AI副業ロードマップ｜最初の1件とnote販売までの順番</h1><p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
-      <p class="lead">答え：順番は「分野を1つ決める→見本3本→提案文→納品前の確認」です。noteで売る場合は「詰まりの言葉で無料記事→詰まった節の直後に有料導線→無料部分は判断材料まで」です。課金とフォロワー集めは、この順番の後で構いません。収益を保証するものではありません。</p>
+      f"""{h1_html("最初の1件まで、迷わず進む順番","分野選びから見本3本、提案文、note販売まで")}<p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
+      {lead_html("情報収集で終わる人が一番多い場所です。順番は「分野を1つ決める→見本3本→提案文→納品前の確認」で固定してください。noteで売る場合は、詰まりの言葉で無料記事を書き、詰まった節の直後に有料記事への導線を置きます。課金とフォロワー集めは、この順番の後で構いません。収益を保証するものではありません。")}
+      {now_choice([("何を売るか決まっていない","ジャンルの選び方から","/guides/ai-sidejob-osusume/"),("スマホだけで始めたい","できる仕事とできない仕事の線引き","/guides/sidejob-smartphone-jobs/"),("noteで売りたい","フォロワーが少なくても売れる導線","/guides/note-follower/")])}
       {proof_band("fukugyo-proof", with_image=True)}
       <h2>最初の30日は、この順番で固定してください</h2>
       <div class="table-wrap"><table><tr><th>時期</th><th>やること</th><th>終わりの目安</th></tr>
@@ -663,7 +875,8 @@ def build():
       <tr><td>4</td><td>無料版の上限に週に何度も当たるなら有料を検討</td><td>そのとき</td></tr></table></div>
       {cta_box("onegai","hajimekata","型の作り方の本体は、noteの入口記事にまとめています。")}
       <h2>次に読む</h2><p><a href="/hikaku/">AI比較</a>／<a href="/guides/">詰まり解決ガイド</a>／<a href="/tools/prompt-maker/">依頼文メーカー</a></p>
-      {cta_box("muse","hajimekata","仕組みとして回す段階の本編はこちらです。")}""",
+      {cta_box("muse","hajimekata","仕組みとして回す段階の本編はこちらです。")}
+      {cta_box("jitsuroku","hajimekata","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}""",
       faq=[("どのAIから始めればいいですか？","普段使うサービスに近いものからで構いません。Gmail中心ならGemini、文章仕事中心ならClaude、汎用ならChatGPTが入口になります。")]))
     urls.append(page("/hikaku/","ChatGPT・Gemini・Claude比較｜目的別の選び方",
       "ChatGPT・Gemini・Claudeを目的別に比較。スマホ・非エンジニア向けの選び方と、無料で十分な境目。",
@@ -676,7 +889,8 @@ def build():
       <p>※上の表は当サイトの整理で、優劣の断定ではありません。機能と上限は頻繁に変わるため、申し込み前に各社の公式料金ページで確認してください。Claude公式料金ページ：<a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></p>
       {cta_box("onegai","hikaku","どのAIでも、依頼文の型が精度を決めます。型の本体はこちらです。")}
       <h2>次に読む</h2><p><a href="/ryokin/">料金の選び方</a>／<a href="/guides/compare-method/">AIに比べさせる型</a></p>
-      {cta_box("muse","hikaku","AIを仕組みとして回す本編はこちらです。")}""",
+      {cta_box("muse","hikaku","AIを仕組みとして回す本編はこちらです。")}
+      {cta_box("jitsuroku","hikaku","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}""",
       faq=[("全部契約する必要はありますか？","ありません。まず1つを無料で使い、上限や不満が出てから比べてください。"),
            ("無料版で仕事に使えますか？","下書き・要約・相談は無料版で試せます。会社の資料は所属先のルールを優先してください。")]))
     urls.append(page("/ryokin/","AI料金の選び方｜無料で十分か、有料にする境目",
@@ -691,18 +905,36 @@ def build():
       <p>金額は変わります。実際の支払額は、申し込み画面と各社の公式料金ページが正です。</p>
       <h2>有料にする境目</h2><p>1）無料版の上限に当たって仕事が止まる。2）長い資料・ファイル仕事が日常的。3）使える量の差が、そのまま時間の差になる。この3つのどれかが当てはまってからで遅くありません。</p>
       {cta_box("onegai","ryokin","課金より先に、依頼文の型を整える方が効きます。型の本体はこちらです。")}
-      {cta_box("muse","ryokin","AI活用を仕組みにする本編はこちらです。")}""",
+      {cta_box("muse","ryokin","AI活用を仕組みにする本編はこちらです。")}
+      {cta_box("jitsuroku","ryokin","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}""",
       faq=[("一番安い有料プランはどれですか？","時期で変わります。上の目安表と公式料金ページで、その時点の金額を確認してください。"),
            ("年払いは得ですか？","続ける確信が持ててからで構いません。まず月払いで1か月試してください。")]))
     urls.append(page("/guides/","AI副業の詰まり解決ガイド一覧｜受注・note販売・作業の型",
       "AI副業で詰まる場所のガイド一覧。見本・提案文・note販売・返信文・要約・個人情報の線引きまで、コピペできる依頼文つき。",
-      f"""<h1>AI副業の詰まり解決ガイド一覧</h1><p class="meta">最終確認日：{DATE}</p>
-      <p class="lead">答え：今詰まっている場所のガイドから読んでください。始める前なら<a href="/fukugyo/">AI副業ロードマップ</a>、受注後なら返信文・要約・確認のガイドです。各ガイドに、コピペできる依頼文と失敗例、FAQが入っています。</p>
+      f"""{h1_html("今、どこで詰まっていますか？",f"詰まり解決ガイド全{len(GUIDES)}本。近いものから1本だけ読んでください")}<p class="meta">最終確認日：{DATE}</p>
+      {lead_html("全部読む必要はありません。今いちばん困っている場所のガイドを1本だけ開いてください。各ガイドに、コピペできる依頼文とFAQが入っています。")}
+      {now_choice([("稼げない・最初の1件が取れない","見本と提案文の直し方","/guides/sidejob-first-job/"),("noteが売れない","導線・価格・無料部分の直し方","/guides/note-urenai/"),("AIの答えが外れる","頼み方と材料の渡し方","/guides/ask-quality/"),("個人情報を入れていいか不安","送る前の線引き","/guides/privacy-line/")])}
+      <h2>ガイド全{len(GUIDES)}本</h2>
       <div class="cards">{cards}</div>
-      {cta_box("onegai","guides-index","型の本体はnoteの入口記事にあります。")}"""))
+      {cta_box("onegai","guides-index","型の本体はnoteの入口記事にあります。")}
+      {cta_box("muse","guides-index","AI活用を仕組みとして回す本編はこちらです。")}
+      {cta_box("jitsuroku","guides-index","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}"""))
     for g in GUIDES:
-        urls.append(page(f"/guides/{g[0]}/", g[1], g[2], guide_body(g), faq=list(g[7]) + list(EXTRA.get(g[0], ([], []))[1])))
+        urls.append(page(f"/guides/{g[0]}/", g[1], g[2], guide_body(g), faq=list(g[7]) + list(EXTRA.get(g[0], ([], []))[1]), og_slug=g[0]))
     # tools
+    urls.append(page("/tools/","無料道具一覧｜依頼文メーカーと送る前チェック",
+      "AI副業の作業を速くする無料道具の一覧。依頼文メーカーと送る前チェックは登録不要で、入力内容はサーバーに送りません。",
+      f"""<h1>無料道具一覧</h1><p class="meta">無料・登録不要｜最終確認日：{DATE}</p>
+      <p class="lead">答え：依頼文を作るなら依頼文メーカー、AIに貼る前の点検なら送る前チェックです。どちらもブラウザ内だけで動きます。</p>
+      <div class="cards">
+      <div class="card"><a href="/tools/prompt-maker/">依頼文メーカー</a><p>業務と相手・目的を選ぶと、コピペ用プロンプトが組み上がります。</p></div>
+      <div class="card"><a href="/tools/before-send-check/">送る前チェック</a><p>貼った文章に個人情報らしきものがないか、ブラウザ内だけで判定します。サーバーには送りません。</p></div></div>
+      <h2>道具の次は、型を増やしてください</h2>
+      <p>道具で作った依頼文は、うまくいったら保存して型にしてください。業務別の型は<a href="/guides/">詰まり解決ガイド</a>に、副業全体の順番は<a href="/fukugyo/">AI副業ロードマップ</a>にまとめています。</p>
+      {cta_box("onegai","tools-index","業務別の型10選の本体は、noteの入口記事にあります。")}
+      {cta_box("muse","tools-index","AI活用を仕組みとして回す本編はこちらです。")}
+      {cta_box("jitsuroku","tools-index","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}""",
+      faq=[("道具の利用に登録は必要ですか？","不要です。入力内容はサーバーに送らず、ブラウザ内だけで処理します。")]))
     urls.append(page("/tools/prompt-maker/","依頼文メーカー｜業務別プロンプトを組み立てる",
       "業務・相手・目的を選ぶと、コピペ用AI依頼文が組み上がる無料道具。登録不要、ブラウザ内で完結します。",
       f"""<h1>依頼文メーカー</h1><p class="meta">無料・登録不要｜入力内容はサーバーに送りません</p>
@@ -732,7 +964,8 @@ def build():
       document.getElementById('copy').onclick=function(){{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);this.textContent='コピーしました';}};
       </script>
       {cta_box("onegai","tool-prompt-maker","業務別の型10選の本体は、noteの入口記事にあります。")}
-      {cta_box("muse","tool-prompt-maker","仕組みとして回す本編はこちらです。")}""",
+      {cta_box("muse","tool-prompt-maker","仕組みとして回す本編はこちらです。")}
+      {cta_box("jitsuroku","tool-prompt-maker","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}""",
       faq=[("入力内容は保存されますか？","サーバーには送りません。組み立てはブラウザ内だけで行います。")]))
     urls.append(page("/tools/before-send-check/","送る前チェック｜AIに貼る前の個人情報点検",
       "AIに文章を貼る前に、電話番号・メールアドレス・住所らしき表記がないかブラウザ内だけで判定する無料道具。",
@@ -758,7 +991,8 @@ def build():
       }};
       </script>
       {cta_box("privacy","tool-before-send","入れていい情報・ダメな情報の線引きの本体は、noteの入口記事にあります。")}
-      {cta_box("muse","tool-before-send","仕組みとして回す本編はこちらです。")}""",
+      {cta_box("muse","tool-before-send","仕組みとして回す本編はこちらです。")}
+      {cta_box("jitsuroku","tool-before-send","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}""",
       faq=[("文章は外部に送られますか？","送られません。判定はブラウザ内だけで行います。"),
            ("これで安全と言えますか？","言えません。機械判定は補助です。名前や条件の組み合わせは自分の目で確認してください。")]))
     urls.append(page("/updates/","今週のAI変更点｜新機能・料金変更の速報ハブ",
@@ -767,11 +1001,13 @@ def build():
       <p class="lead">答え：変更点は公式発表で裏取りできたものだけを載せます。噂やリークは載せません。</p>
       <h2>2026年12月19日時点</h2>
       <p>このハブは開設直後です。料金の目安は<a href="/ryokin/">料金の選び方</a>に確認日つきでまとめています。次回更新で、公式発表のあった変更点をここに集約します。</p>
-      {cta_box("muse","updates","変更に振り回されず仕組みで回す本編はこちらです。")}"""))
+      {cta_box("onegai","updates","型の本体はnoteの入口記事にあります。")}
+      {cta_box("muse","updates","変更に振り回されず仕組みで回す本編はこちらです。")}
+      {cta_box("jitsuroku","updates","フォロワー48人で月PV42,936・売上8,820円を作った導線と価格の階段の全体像は、実録に全部入れています。")}"""))
     urls.append(page("/note-guide/","有料記事ガイド｜AI副業・note販売でどれを買えばいいか",
       "note有料記事の階段ガイド。入口¥500×2からMuse活用完全ガイド¥980、実録¥9,800までの選び方。",
-      f"""<h1>有料記事ガイド</h1><p class="meta">最終確認日：{DATE}</p>
-      <p class="lead">答え：困りごとが1つなら入口¥500、AI活用を仕組みにしたいなら¥980、サイト運営の全体像が欲しいなら実録¥9,800です。無料ガイドは入口の判断材料、有料記事は自分の仕事・記事にそのまま当てはめる手順と型です。</p>
+      f"""{h1_html("有料記事、どれを買えばいいですか？","困りごとが1つなら入口¥500から。全部買う必要はありません")}<p class="meta">最終確認日：{DATE}</p>
+      {lead_html("迷ったら、今いちばん詰まっている困りごとの入口¥500を1本だけ選んでください。AI活用を仕組みにしたい段階なら¥980、サイト運営の全体像が欲しいなら実録¥9,800です。無料ガイドは判断材料、有料記事はそのまま当てはめる手順と型です。")}
       {proof_band("note-guide-proof", with_image=True)}
       <h2>困りごと別に選んでください</h2>
       <div class="table-wrap"><table><tr><th>困りごと</th><th>記事と、買うと手に入るもの</th></tr>
@@ -789,7 +1025,9 @@ def build():
       <p>AI活用ナビは、オカピ研究所が運営する、AIで稼ごう・副業しようとしている人のためのガイドと道具のサイトです。見本づくり、提案文、note有料記事の導線、受注後の作業の型を、実測数字と一緒に公開しています。</p>
       <p>方針：答えを先頭に置く、コピペできる依頼文を添える、料金・機能は確認日と出典を明記する。</p>
       {proof_band("about-proof", with_image=True)}
-      <p>無料記事と有料記事は{note_link("magazine","about")}にあります。</p>"""))
+      <p>無料記事と有料記事は{note_link("magazine","about")}にあります。</p>
+      {cta_box("onegai","about","型の本体はnoteの入口記事にあります。まずは入口の1本からどうぞ。")}
+      {cta_box("muse","about","AI活用を仕組みとして回す本編はこちらです。")}"""))
     # sitemap / robots / feed
     sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls: sm.append(f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-19</lastmod></url>")
