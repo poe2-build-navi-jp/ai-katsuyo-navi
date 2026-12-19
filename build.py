@@ -12,6 +12,14 @@ from next10_part3 import NEW_GUIDES as NEW10_3
 from long_part1 import NEW_GUIDES as LONG_1
 from long_part2 import NEW_GUIDES as LONG_2
 from long_part3 import NEW_GUIDES as LONG_3
+from fukugyo_part1 import NEW_GUIDES as FUKUGYO_1
+from fukugyo_part2 import NEW_GUIDES as FUKUGYO_2
+from fukugyo_part3 import NEW_GUIDES as FUKUGYO_3
+from fukugyo_part4 import NEW_GUIDES as FUKUGYO_4
+from fukugyo2_part1 import NEW_GUIDES as FUKUGYO2_1
+from fukugyo2_part2 import NEW_GUIDES as FUKUGYO2_2
+from fukugyo2_part3 import NEW_GUIDES as FUKUGYO2_3
+from fukugyo2_part4 import NEW_GUIDES as FUKUGYO2_4
 EXTRA = {}
 for _d in (EXTRA_1, EXTRA_2, EXTRA_3, EXTRA_4): EXTRA.update(_d)
 
@@ -39,6 +47,56 @@ def note_link(key, campaign):
     label, url = NOTE[key]
     return f'<a class="cta" data-cta="{key}" href="{url}?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign={campaign}" target="_blank" rel="noopener">{label}</a>'
 
+# ガイド ↔ note無料記事の対応（相互リンク。note側は指示書で逆向きリンクを追加する）
+NOTE_FREE = {
+ "privacy-line": [("n0067b78884d5","家族の相談をAIにするとき、名前を「Aさん」に変えるだけでは足りません"),("nbeebf9ca59a1","AIに渡していい情報、ダメな情報｜チャットに入力する前の線引き"),("n39cbc01f7174","そのスクショ、端っこに名前が写ってます。AIに画像を送る前の10秒チェック")],
+ "prompt-template": [("nb6cc2bfd3555","毎回ゼロから頼むのをやめる。AIへの「よく使う依頼」をテンプレート化する手順")],
+ "excel-vlookup": [("ncbe95db589e5","「VLOOKUPが合わない」をAIに聞くとき、式だけ貼ると外れます")],
+ "summary-numbers": [("n43d6b948eecd","「要約して」だけだと大事な数字が消える"),("nc679c0edfe83","長い資料はAIに読ませてから読む")],
+ "reply-draft": [("na47773ee4c15","返信文の下書きは、AIに「相手と目的」を先に渡す")],
+ "table-convert": [("n7a3b03ac72b9","バラバラのメモは、AIに「表」に変えさせると集計できる")],
+ "checklist-submit": [("nca3e155f9294","提出前の「うっかり」をAIに潰させる。抜け漏れチェックリストの作り方")],
+ "delegation-split": [("na2a2403ae8ec","全部任せると外れる。AIに任せる仕事と、自分で握る仕事の分け方"),("n52576cdd9bda","AIに丸投げすると仕事は増える。「任せる型」の4つの手順")],
+ "compare-method": [("n27a0dfcaf080","AIに「比べさせる」と、迷う時間が短くなる。比較の3つの型")],
+ "wall-bounce": [("n7e775d73e171","AIを「壁打ち相手」にする。考える時間を短くする3つの使い方")],
+ "instructions-design": [("n7cf8240588ae","AIへの指示は「お願い」ではなく「設計図」"),("n3ca394fac0d6","AIへの頼み方で答えは劇的に変わる｜前提・役割・形式の3点セット")],
+ "smartphone-ai-start": [("n2b3862ae87f7","AI活用はスマホだけでいい｜音声入力とスクリーンショットで頼み事の9割が終わる"),("n8ab4c468cf64","Museのアプリの始め方｜iPhoneでの初期設定")],
+ "smartphone-only": [("n2b3862ae87f7","AI活用はスマホだけでいい｜音声入力とスクリーンショットで頼み事の9割が終わる")],
+ "ai-sidejob-start": [("nadd63073f39b","AI副業、何から始める？未経験の最初の30日"),("n8ead040d040c","AI副業のジャンル選びで迷ったら")],
+ "note-urenai": [("nd941bd1bcc62","有料記事を置いても1部も売れなかった時期に、測って分かった3つの穴"),("n9a6564ac2fd4","無料記事の最後にリンクを置いても売れない。置く場所は「詰まった瞬間」でした")],
+ "gijiroku": [("n745c208c018b","会議メモはAIに渡せば議事録になる")],
+ "ask-quality": [("n0061a597ce59","答えを急がせない。AIに先に質問させると、的外れな回答が減ります")],
+ "privacy-company": [("nbeebf9ca59a1","AIに渡していい情報、ダメな情報｜チャットに入力する前の線引き")],
+ "confidential-line": [("nbeebf9ca59a1","AIに渡していい情報、ダメな情報｜チャットに入力する前の線引き")],
+ "learning-off": [("nbeebf9ca59a1","AIに渡していい情報、ダメな情報｜チャットに入力する前の線引き")],
+ "sidejob-smartphone-jobs": [("nf58310d814f5","スマホだけでAI副業を始めるなら、できる仕事とできない仕事の線引き")],
+ "sidejob-first-job": [("nb7adf1d09447","AI副業で応募しても通らないとき、直すのはプロフィールより『見本3本』でした")],
+ "proposal-template": [("nd822a50b36e2","最初の1件が取れる提案文は、自己紹介から始まっていませんでした")],
+ "note-follower": [("n6990f6719744","フォロワー48人でも有料記事は売れました"),("nc636c33d239c","note副業はフォロワーが少なくても売れました。検索から送る導線の作り方")],
+ "note-free-part": [("n854ef5a4d22b","無料部分で全部説明すると売れません。有料ラインの切り方と、渡す順番"),("nf2bbfb0c5a4d","値下げしても売れなかった理由。価格より先に決める「階段」の話")],
+ "chatgpt-uso": [("n52139db80b37","AIの「もっともらしい嘘」を見抜く裏取りの手順"),("ne9a8eb5899c6","AIの答えが間違っていた時の確かめ方")],
+ "pdf-ai-summary": [("nc679c0edfe83","長い資料はAIに読ませてから読む")],
+ "claude-howto": [("n6f2e44f44cb2","Muse AIの活用法まとめ"),("n0bdd582570f1","ChatGPTからMuseに乗り換えた理由")],
+ "chatgpt-start-free": [("n8ab4c468cf64","Museのアプリの始め方｜iPhoneでの初期設定")],
+ "ai-what-can-do": [("n2b3862ae87f7","AI活用はスマホだけでいい")],
+ "work-examples": [("n52576cdd9bda","AIに丸投げすると仕事は増える。「任せる型」の4つの手順")],
+ "office-efficiency": [("n52576cdd9bda","AIに丸投げすると仕事は増える。「任せる型」の4つの手順")],
+ "chatgpt-work-first": [("n52576cdd9bda","AIに丸投げすると仕事は増える。「任せる型」の4つの手順")],
+ "prompt-copy-work": [("nb6cc2bfd3555","毎回ゼロから頼むのをやめる。AIへの「よく使う依頼」をテンプレート化する手順")],
+}
+def free_note_link(key, title, campaign):
+    return (f'<a data-cta="note-free" href="https://note.com/fresh_okapi3816/n/{key}'
+            f'?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign={campaign}&amp;utm_content=note-free" '
+            f'target="_blank" rel="noopener">{html.escape(title)}（note・無料）</a>')
+def note_free_section(slug):
+    items = NOTE_FREE.get(slug)
+    if items:
+        lis = "".join(f"<li>{free_note_link(k,t,slug)}</li>" for k,t in items)
+        return (f'<h2>noteの無料記事でも読めます</h2><p>同じ詰まりを、noteの無料記事でも扱っています。'
+                f'フォローしておくと、新しい型が出たときに受け取れます。</p><ul>{lis}</ul>')
+    return (f'<h2>noteの無料記事でも読めます</h2><p>このテーマの続きや実例は、'
+            f'{note_link("magazine", slug)}の無料記事にまとまっています。フォローしておくと、新しい型が出たときに受け取れます。</p>')
+
 CSS = """
 :root{--ink:#191817;--paper:#f4efe6;--surface:#fffdf8;--accent:#0d5c4d;--accent2:#c8502e;--gold:#c9a227;--mut:#6f6a60;--line:#ddd3c0;--soft:#ece5d8;--radius:24px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
@@ -54,7 +112,7 @@ nav.top{max-width:1120px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap;
 nav.top a{color:#4c4840;text-decoration:none;font-size:13px;font-weight:750;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgb(255 253 248/.65);transition:.2s}
 nav.top a:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
 main{width:100%;max-width:1120px;margin:0 auto;padding:34px 20px 84px;position:relative}
-main::before{content:"GENERATIVE AI GUIDE";position:absolute;top:8px;right:18px;font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--accent2);writing-mode:vertical-rl;opacity:.85}
+main::before{content:"AI SIDE JOB GUIDE";position:absolute;top:8px;right:18px;font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--accent2);writing-mode:vertical-rl;opacity:.85}
 main>*{max-width:780px;position:relative}main>.cards,main>.table-wrap{max-width:none}
 h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.15rem,1.35rem + 3.6vw,3.7rem);line-height:1.22;letter-spacing:.005em;font-weight:800;margin:26px 0 18px;text-wrap:balance;max-width:12.5em}
 h1::after{content:"";display:block;width:72px;height:6px;margin-top:24px;border-radius:99px;background:linear-gradient(90deg,var(--accent2) 0 38%,var(--gold) 38% 68%,var(--accent) 68%)}
@@ -160,7 +218,8 @@ document.querySelectorAll('a[data-cta]').forEach(function(a){a.addEventListener(
 def page(path, title, desc, body, faq=None):
     url = BASE + path
     ld = [{"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":url,
-           "dateModified":"2026-12-19","author":{"@type":"Organization","name":"オカピ研究所"}}]
+           "dateModified":"2026-12-19","author":{"@type":"Organization","name":"オカピ研究所",
+           "sameAs":["https://note.com/fresh_okapi3816","https://note.com/fresh_okapi3816/m/m942e5eb12af0"]}}]
     if faq:
         ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
             {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})
@@ -182,8 +241,8 @@ def page(path, title, desc, body, faq=None):
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head><body>
-<header class="site"><a href="/">AI活用ナビ</a><small>スマホで使う生成AIガイド<br>オカピ研究所</small></header>
-<nav class="top"><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
+<header class="site"><a href="/">AI活用ナビ</a><small>AIで稼ぐ・副業を始める人のガイド<br>オカピ研究所</small></header>
+<nav class="top"><a href="/fukugyo/">AI副業ロードマップ</a><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
 <main>{body}</main>
 <footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：{DATE}</p>
 <p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／{note_link('magazine','footer')}</p>
@@ -436,7 +495,7 @@ GUIDES = [
 ('note-free-part', 'note無料部分の書き方と有料ラインの切り方｜判断材料は渡し、手順は有料へ', 'note有料記事の無料部分の書き方。有料ライン（有料エリア設定）の切り位置、無料で渡す範囲と有料に残す範囲の分け方。', '答え：無料部分では「読者の詰まり」と「判断材料」を渡し、有料ラインは手順の本体の手前で切ってください。無料で全部説明すると買う理由が消え、早すぎる切り方は不信感を生みます。', [('無料部分の役割は、売り込みではなく判断材料です', '読者は無料部分で「この記事は自分の詰まりに答えているか」「この先に手順があるか」を判断します。冒頭で詰まりを言語化し、全体の地図（何が分かるか）を渡してください。煽り文句より、目次と到達点の明示の方が購入につながります。'), ('有料ラインは「手順の本体の手前」で切ってください', '切る位置の目安は、判断材料を渡し終えた直後、具体的な手順・数字の表・テンプレートが始まる手前です。無料部分が短すぎると中身が見えず、長すぎると手順まで渡してしまいます。切った直後の見出しが「この先で手に入るもの」になっているか確認してください。'), ('価格の納得感は、無料部分で作ってください', '読者は価格そのものより、払う理由が分かるかどうかで決めます。無料部分の末尾で、有料範囲に入っている手順・表・型を具体的に列挙してください。「詳しくは有料で」だけでは理由になりません。列挙が具体的なほど、価格は判断しやすくなります。')], 'note有料記事の無料部分を点検してください。\n観点：1）冒頭で読者の詰まりが言語化されているか 2）判断材料が渡されているか 3）有料ラインの直後に、手に入るものが具体的に列挙されているか\n指摘は場所と理由を添えてください。\n無料部分：（貼る）', 'onegai', [('無料部分はどれくらい書けばいいですか？', '詰まりの言語化と判断材料が渡せる長さです。手順まで書き始めたら切り位置を疑ってください。'), ('有料ラインは後から動かせますか？', '編集で位置を変えられます。動かした後は、無料部分の末尾の列挙と合っているか確認してください。'), ('目次は無料部分に入れるべきですか？', '入れてください。全体の地図が見えることが、購入判断の材料になります。')]),
 ('smartphone-only', '生成AIはスマホだけで使える｜アプリ選びと最初の仕事の任せ方', '生成AIをスマホだけで使う方法。公式アプリの見分け方、無料で始める順番、個人情報を入れないための準備と最初の依頼文。', '答え：生成AIはスマホだけで使えます。各社の公式サイトから案内されているアプリを入れ、最初は返信文か要約のように答え合わせできる仕事を1つ任せてください。', [('アプリは公式サイトの案内から入れてください', 'ストア内検索や広告には、似た名前の別アプリが混ざることがあります。使いたいAIの公式サイトを開き、そこにあるアプリ案内からストアへ進んでください。開発元名が公式の会社名と一致するかも合わせて確認すると、偽アプリを避けやすくなります。'), ('最初の仕事は、答え合わせできるものにしてください', '返信文の下書き、短い文章の要約、言い換えのように、自分で良し悪しを判断できる仕事から始めてください。調べものに使うときは、出典を開いて確認する前提にします。うまくいった依頼文はメモアプリに保存し、次回は中身だけ差し替えて使い回してください。'), ('送る前の準備を先に決めてください', '名前・会社名・住所などの個人情報は入れず、勤務先・役職・時期のような条件の組み合わせもぼかしてください。スクリーンショットを送るときは、通知やタブのタイトルなど画面の端っこの写り込みを先に見てください。個人情報保護委員会も、生成AIへ個人情報を入力する際の注意を呼びかけています（出典：<a href="https://www.ppc.go.jp/files/pdf/230602_alert_generative_AI_service.pdf" target="_blank" rel="noopener">個人情報保護委員会「生成AIサービスの利用に関する注意喚起等」</a>）。')], 'スマホで生成AIを使い始めたばかりです。次の返信文の下書きを作ってください。\n相手：（関係）\n目的：（一番伝えたいこと）\n条件：（譲れないこと）\n文体：丁寧だが堅すぎない\n元の文：（個人情報を消して貼る）', 'privacy', [('パソコンがなくても困りませんか？', '相談・下書き・要約はスマホで十分です。長い資料仕事が増えたらパソコンも併用してください。'), ('無料でどこまで使えますか？', '無料版で日常の相談は始められます。上限に当たる頻度が増えてから有料を検討してください。'), ('どのAIを選べばいいですか？', 'まず1つを公式アプリで試し、返信文と要約で相性を見てください。比べるのはその後で構いません。')]),
 ]
-GUIDES += NEW10_1 + NEW10_2 + NEW10_3 + LONG_1 + LONG_2 + LONG_3
+GUIDES += NEW10_1 + NEW10_2 + NEW10_3 + LONG_1 + LONG_2 + LONG_3 + FUKUGYO_1 + FUKUGYO_2 + FUKUGYO_3 + FUKUGYO_4 + FUKUGYO2_1 + FUKUGYO2_2 + FUKUGYO2_3 + FUKUGYO2_4
 
 PROOF_LINE = "運営者の実測：noteフォロワー48人でも、直近1ヶ月PV42,936・売上8,820円・購入13件（11月4件／12月9件）。この導線と型を、有料記事で手順まで公開しています。"
 
@@ -483,6 +542,13 @@ CLUSTERS = [
  ["ai-sidejob-start","sidejob-smartphone-jobs","sidejob-first-job","proposal-template","note-urenai","note-follower","note-free-part"],
  ["chatgpt-eikaiwa","ai-kondate","ai-mojiokoshi","ai-image-free","chatgpt-uso","ai-rirekisho","notebooklm-howto","ai-shikaku-study","ai-copyright","perplexity-howto"],
  ["ai-slide-free","ai-video-free","ai-eyecatch","chatgpt-instagram","ai-travel-plan","iphone-ai-howto","ai-shokumu-keireki","chatgpt-eigo-tensaku","ai-kondate-kids","pdf-ai-summary"],
+ ["ai-sidejob-ayashii","ai-sidejob-1man","ai-sidejob-5man","ai-sidejob-osusume","ai-sidejob-portfolio","ai-sidejob-differentiation","ai-sidejob-free-tools","ai-sidejob-company","ai-sidejob-tax","ai-writing-tanka"],
+ ["coconala-ai-start","crowdworks-ai","prompt-note-sale","ai-image-sell","line-stamp-ai","sns-daiko-ai","ai-video-sidejob","ai-blog-sidejob","ai-ebook-kindle","ai-youtube-sidejob"],
+ ["ai-sidejob-shufu","ai-sidejob-ikuji","ai-sidejob-40dai50dai","ai-sidejob-student","ai-sidejob-senior","ai-sidejob-skillnashi","ai-sidejob-company-time","ai-sidejob-company","sidejob-smartphone-jobs"],
+ ["ai-sidejob-tsuzukanai","ai-output-sonomama","ai-job-riyokahi","ai-sidejob-sagi-soudan","ai-sidejob-ayashii","sidejob-first-job","ai-sidejob-3man","ai-sidejob-10man","ai-sidejob-1man","ai-sidejob-5man"],
+ ["note-nesage-kaidan","note-title-kata","note-urenai","note-follower","note-free-part","prompt-note-sale"],
+ ["ai-shohin-setsumei","ai-youtube-script","ai-sns-toukou-10","ai-thumbnail-daiko","ai-banner-canva","ai-icon-coconala","line-stamp-urenai","ai-goods-zaikonashi","ai-narration-daiko","jimototenpo-sns"],
+ ["ai-blog-affiliate","ai-article-ryosan","booth-ai-hyoji","notion-template-sale","excel-template-sale","lancers-ai","ai-blog-sidejob","coconala-ai-start","crowdworks-ai"],
 ]
 def related_slugs(slug):
     for c in CLUSTERS:
@@ -504,43 +570,92 @@ def guide_body(g):
     for i,(h,b) in enumerate(all_sections):
         parts.append(f'<h2 id="s{i+1}">{h}</h2><p>{b}</p>')
         if i==0:
-            parts.append(cta_box(cta, slug, "この先の具体的な手順と型は、noteの有料記事にまとめています。まずは入口の1本からどうぞ。"))
+            parts.append(cta_box(cta, slug, "この型を副業・note販売に使うなら、手順の本体はnoteの有料記事にまとめています。まずは入口の1本からどうぞ。"))
     parts.append(f'<h2 id="prompt">コピペできる依頼文</h2><pre class="prompt">{html.escape(prompt)}</pre>')
     parts.append('<p>依頼文は<a href="/tools/prompt-maker/">依頼文メーカー</a>でも業務別に組み立てられます。送る前には<a href="/tools/before-send-check/">送る前チェック</a>で個人情報の混入を点検してください。</p>')
     parts.append('<h2 id="faq">よくある質問</h2>')
     for q,a in faq:
         parts.append(f"<details><summary>{q}</summary><p>{a}</p></details>")
+    parts.append(note_free_section(slug))
     titles = {x[0]: x[1] for x in GUIDES}
     rel = "".join(f'<div class="card"><a href="/guides/{r}/">{titles[r]}</a></div>' for r in related_slugs(slug))
     parts.append(f"<h2>関連ガイド</h2><div class=\"cards\">{rel}</div>")
-    parts.append(cta_box("muse", slug, "AI活用を仕組みとして回したい方は、末尾のこちらが本編です。"))
+    parts.append(cta_box("muse", slug, "副業を単発で終わらせず、AI活用を仕組みとして回したい方は、末尾のこちらが本編です。"))
     parts.append('<p><a href="/guides/">詰まり解決ガイド一覧へ戻る</a>／<a href="/note-guide/">有料記事ガイド</a></p>')
     return "".join(parts)
+
+def cards_for(slugs):
+    by = {g[0]: g for g in GUIDES}
+    return "".join(f'<div class="card"><a href="/guides/{by[x][0]}/">{by[x][1]}</a><p>{by[x][2]}</p></div>' for x in slugs if x in by)
 
 def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     urls=[]
     cards="".join(f'<div class="card"><a href="/guides/{g[0]}/">{g[1]}</a><p>{g[2]}</p></div>' for g in GUIDES)
-    urls.append(page("/","生成AIの使い方【初心者・スマホ】ChatGPT・Gemini・Claudeの始め方と仕事活用",
-      "生成AIの使い方を初心者・スマホ向けに解説。ChatGPT・Gemini・Claudeの始め方、仕事での活用、Excel・返信文・要約・個人情報の線引きを、コピペできる依頼文つきで紹介します。",
-      f"""<h1>生成AIの使い方【初心者・スマホ】ChatGPT・Gemini・Claudeの始め方と仕事活用</h1><p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
-      <p class="lead">答え：生成AIはスマホの無料版から始められます。大きな使い方を覚えるより、仕事で「詰まった瞬間」の解決を積む方が速く身につきます。このサイトは、業務別の詰まり解決ガイドと、その場で使える無料道具の置き場です。</p>
+    urls.append(page("/","AI副業の始め方【初心者・スマホ】生成AIの使い方とnoteで稼ぐ手順",
+      "AI副業を初心者・スマホで始める手順。生成AIの使い方、見本づくり、提案文、note有料記事の売り方まで、フォロワー48人で月PV42,936・売上8,820円の実測をもとに、コピペできる依頼文つきで解説します。",
+      f"""<h1>AI副業の始め方【初心者・スマホ】生成AIの使い方とnoteで稼ぐ手順</h1><p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
+      <p class="lead">答え：AIで稼ぐ入口は、スマホの無料版で「見本を3本作り、提案文で最初の1件を取る」か「noteの無料記事から有料記事へ送る導線を作る」ことです。道具への課金やフォロワー集めより先に、この順番を固定してください。このサイトは、AI副業を始めたい人のための手順・型・実測の置き場です。収益を保証するものではありません。</p>
       {proof_band("top-proof", with_image=True)}
-      <div class="hero-visual" aria-hidden="true"><div class="hv-main"><small>Start with your phone</small><strong>スマホの無料版から、<br>仕事の詰まりを解く。</strong><span>ChatGPT・Gemini・Claudeを、目的で使い分ける入口ガイド</span></div><div class="hv-side"><small>Free tools</small><strong>依頼文と<br>送る前チェック</strong><span>登録不要・ブラウザ内だけで使えます</span></div></div>
-      <h2>まず使う道具（無料・登録不要）</h2><div class="cards">
+      <div class="hero-visual" aria-hidden="true"><div class="hv-main"><small>AI side job roadmap</small><strong>見本3本と提案文で、<br>最初の1件を取りにいく。</strong><span>スマホ・無料版から始めるAI副業の順番を、実測つきで公開しています</span></div><div class="hv-side"><small>note monetization</small><strong>フォロワー48人でも<br>検索から売れました</strong><span>導線の置き場所と無料部分の切り方が本体です</span></div></div>
+      <h2>AI副業は、この順番で始めてください</h2>
+      <p>分野を1つ決める→見本を3本作る→提案文で相手の困りごとに答える→納品前の確認で2件目につなげる。この順番を外すと、情報収集と道具への課金だけで終わります。全体像は<a href="/fukugyo/">AI副業ロードマップ</a>にまとめています。</p>
+      <div class="cards">{cards_for(["ai-sidejob-start","sidejob-smartphone-jobs","sidejob-first-job","proposal-template","smartphone-ai-start","prompt-copy-work"])}</div>
+      <h2>noteで売るなら、導線と無料部分を直してください</h2>
+      <p>買うのはフォロワーではなく、検索で困って来た読者です。無料記事の詰まった節の直後に有料記事へのリンクを置き、無料部分では判断材料まで、手順の本体は有料範囲に置く。これが実測で購入につながった形です。</p>
+      <div class="cards">{cards_for(["note-follower","note-urenai","note-free-part","ai-eyecatch","chatgpt-instagram","ai-copyright"])}</div>
+      <h2>副業の作業を速くする道具（無料・登録不要）</h2><div class="cards">
       <div class="card"><a href="/tools/prompt-maker/">依頼文メーカー</a><p>業務と相手・目的を選ぶと、コピペ用プロンプトが組み上がります。</p></div>
       <div class="card"><a href="/tools/before-send-check/">送る前チェック</a><p>貼った文章に個人情報らしきものがないか、ブラウザ内だけで判定します。サーバーには送りません。</p></div></div>
-      <h2>詰まり別ガイド</h2><div class="cards">{cards}</div>
-      <h2>AIの選び方</h2><p><a href="/hajimekata/">はじめ方</a>／<a href="/hikaku/">ChatGPT・Gemini・Claude比較</a>／<a href="/ryokin/">料金の選び方（無料で十分か、有料にする境目）</a></p>
+      <h2>副業で詰まったときのガイド全{len(GUIDES)}本</h2><p>返信文・要約・Excel・個人情報の線引きなど、受注後の作業で詰まる場所を業務別にまとめています。稼ぐための型は、作業の型が安定してから積み上がります。</p><div class="cards">{cards}</div>
+      <h2>副業に使うAIの選び方</h2><p><a href="/hajimekata/">はじめ方</a>／<a href="/hikaku/">ChatGPT・Gemini・Claude比較</a>／<a href="/ryokin/">料金の選び方（無料で十分か、有料にする境目）</a></p>
+      <h2>noteの無料記事（フォローで新着を受け取れます）</h2>
+      <p>このサイトのガイドと同じ型を、noteの無料記事でも公開しています。まずは詰まっているテーマからどうぞ。</p>
+      <ul>
+      <li>{free_note_link("n6990f6719744","フォロワー48人でも有料記事は売れました","top")}</li>
+      <li>{free_note_link("n0067b78884d5","家族の相談をAIにするとき、名前を「Aさん」に変えるだけでは足りません","top")}</li>
+      <li>{free_note_link("ncbe95db589e5","「VLOOKUPが合わない」をAIに聞くとき、式だけ貼ると外れます","top")}</li>
+      <li>{free_note_link("nadd63073f39b","AI副業、何から始める？未経験の最初の30日","top")}</li>
+      <li>{free_note_link("n52139db80b37","AIの「もっともらしい嘘」を見抜く裏取りの手順","top")}</li>
+      </ul>
+      <p>無料記事の一覧は{note_link("magazine","top")}にまとまっています。</p>
       {cta_box("onegai","top","無料ガイドで解決の入口を掴んだら、型の本体はnoteの入口記事にあります。")}
       {cta_box("muse","top","仕組みとして回したい方はこちらが本編です。")}""",
-      faq=[("AI活用は何から始めればいいですか？","自分の業務で繰り返す作業を1つ選び、依頼文の型を作ることから始めてください。"),
-           ("無料でどこまで使えますか？","日常の相談・下書き・要約は無料版で試せます。上限に当たる頻度が増えたら有料を検討してください。")]))
-    urls.append(page("/hajimekata/","AI活用のはじめ方｜初心者はこの順番で",
-      "ChatGPT・Gemini・Claudeをスマホで始める順番。無料で試す、型を作る、上限に当たったら有料を検討する階段。",
-      f"""<h1>AI活用のはじめ方</h1><p class="meta">最終確認日：{DATE}</p>
-      <p class="lead">答え：順番は「無料で1つの業務を試す→依頼文の型を作る→上限に当たるようになったら有料を検討」です。最初から課金する必要はありません。</p>
+      faq=[("AI副業は何から始めればいいですか？","分野を1つ決め、見本を3本作り、提案文で相手の困りごとに答える順番です。道具への課金は、稼げてからで構いません。"),
+           ("スマホだけでAI副業はできますか？","文章の下書き・要約・提案文づくりはスマホで始められます。大量の表仕事や細かい画像確認が増えたらパソコンも併用してください。"),
+           ("AI副業でどれくらい稼げますか？","保証はできません。当サイト運営者の実測はフォロワー48人・直近1ヶ月PV42,936・売上8,820円・購入13件です。見本と導線の質で大きく変わります。")]))
+    urls.append(page("/fukugyo/","AI副業ロードマップ｜最初の1件とnote販売までの順番【初心者・スマホ】",
+      "AI副業を初心者・スマホで始めるロードマップ。分野選び、見本3本、提案文、納品前の確認、note有料記事の導線までを順番に解説。実測数字つき。",
+      f"""<h1>AI副業ロードマップ｜最初の1件とnote販売までの順番</h1><p class="meta">最終確認日：{DATE}｜運営：オカピ研究所</p>
+      <p class="lead">答え：順番は「分野を1つ決める→見本3本→提案文→納品前の確認」です。noteで売る場合は「詰まりの言葉で無料記事→詰まった節の直後に有料導線→無料部分は判断材料まで」です。課金とフォロワー集めは、この順番の後で構いません。収益を保証するものではありません。</p>
+      {proof_band("fukugyo-proof", with_image=True)}
+      <h2>最初の30日は、この順番で固定してください</h2>
+      <div class="table-wrap"><table><tr><th>時期</th><th>やること</th><th>終わりの目安</th></tr>
+      <tr><td>1週目</td><td>分野を1つ決め、無料版のAIを公式アプリで始める</td><td>狙う仕事が1つに絞れている</td></tr>
+      <tr><td>2週目</td><td>応募先に近い題材で見本を3本作る</td><td>すぐ読める見本が3本ある</td></tr>
+      <tr><td>3週目</td><td>提案文を「相手の困りごと」から書く形にする</td><td>案件ごとに冒頭を書き換えられる</td></tr>
+      <tr><td>4週目</td><td>応募し、返信の有無で見本・提案文・応募先を切り分ける</td><td>直す場所が1つ決まっている</td></tr></table></div>
+      <div class="cards">{cards_for(["ai-sidejob-start","sidejob-smartphone-jobs","sidejob-first-job","proposal-template"])}</div>
+      <h2>noteで売る道は、検索と導線で作ってください</h2>
+      <p>有料記事を置いただけでは売れません。無料記事は読者の詰まりの言葉で検索から来てもらい、詰まった節の直後に有料記事へのリンクを置きます。無料部分では判断材料を渡し、手順の本体・数字の表・テンプレートは有料範囲に置いてください。価格は入口・本編・全体像の階段にすると、値下げに頼らずに済みます。</p>
+      <div class="cards">{cards_for(["note-follower","note-urenai","note-free-part"])}</div>
+      {cta_box("onegai","fukugyo","提案文と依頼文の型10選は、noteの入口記事にまとめています。見本づくりの前に型を持ってください。")}
+      <h2>受注後に詰まる場所を先に潰してください</h2>
+      <p>最初の1件の後は、返信文・要約・表の整理・個人情報の線引きで詰まります。クライアントの名前や未公開の数字は、そのままAIに入れないでください。納品前には固有名詞・数字・リンクを1つずつ確認します。この確認こそが、2件目につながる差になります。</p>
+      <div class="cards">{cards_for(["reply-draft","summary-numbers","privacy-line","checklist-submit","prompt-template","delegation-split"])}</div>
+      <h2>よくある質問</h2>
+      <details><summary>スマホだけでAI副業はできますか？</summary><p>文章の下書き・要約・提案文づくりはスマホで始められます。大量の表仕事や細かい画像確認が増えたらパソコンも併用してください。</p></details>
+      <details><summary>最初に有料プランへ課金すべきですか？</summary><p>まず無料版で見本を作ってください。上限に当たる頻度が増えてから課金する順番が安全です。</p></details>
+      <details><summary>どれくらい稼げますか？</summary><p>保証はできません。当サイト運営者の実測はフォロワー48人・直近1ヶ月PV42,936・売上8,820円・購入13件です。見本・提案文・導線の質で大きく変わります。</p></details>
+      {cta_box("muse","fukugyo","副業を仕組みとして回し、サイトや記事づくりまで任せたい方は、こちらが本編です。")}""",
+      faq=[("AI副業は何から始めればいいですか？","分野を1つ決め、見本を3本作り、提案文で相手の困りごとに答える順番です。"),
+           ("スマホだけでAI副業はできますか？","文章系の仕事はスマホで始められます。確認の細かさが増えたらパソコンも併用してください。"),
+           ("AI副業でどれくらい稼げますか？","保証はできません。実測の一例として、フォロワー48人・直近1ヶ月PV42,936・売上8,820円・購入13件を公開しています。")]))
+    urls.append(page("/hajimekata/","AI副業のはじめ方｜初心者はこの順番で",
+      "AI副業をスマホで始める順番。無料で見本を作る、型を作る、最初の1件を取る、上限に当たったら有料を検討する階段。",
+      f"""<h1>AI副業のはじめ方</h1><p class="meta">最終確認日：{DATE}</p>
+      <p class="lead">答え：順番は「無料で見本を3本作る→提案文の型を作る→最初の1件を取る→上限に当たるようになったら有料を検討」です。最初から課金する必要はありません。全体像は<a href="/fukugyo/">AI副業ロードマップ</a>にまとめています。</p>
       <h2>階段表</h2><div class="table-wrap"><table><tr><th>段階</th><th>やること</th><th>目安</th></tr>
       <tr><td>1</td><td>無料版で、返信文か要約を1つ任せる</td><td>今日</td></tr>
       <tr><td>2</td><td>うまくいった依頼文を型にして保存する</td><td>1週間</td></tr>
@@ -579,10 +694,10 @@ def build():
       {cta_box("muse","ryokin","AI活用を仕組みにする本編はこちらです。")}""",
       faq=[("一番安い有料プランはどれですか？","時期で変わります。上の目安表と公式料金ページで、その時点の金額を確認してください。"),
            ("年払いは得ですか？","続ける確信が持ててからで構いません。まず月払いで1か月試してください。")]))
-    urls.append(page("/guides/","詰まり解決ガイド一覧｜業務別のAI活用",
-      "Excel・返信文・要約・個人情報など、業務別の詰まり解決ガイド一覧。コピペできる依頼文つき。",
-      f"""<h1>詰まり解決ガイド一覧</h1><p class="meta">最終確認日：{DATE}</p>
-      <p class="lead">答え：詰まっている業務のガイドから読んでください。各ガイドに、コピペできる依頼文と失敗例、FAQが入っています。</p>
+    urls.append(page("/guides/","AI副業の詰まり解決ガイド一覧｜受注・note販売・作業の型",
+      "AI副業で詰まる場所のガイド一覧。見本・提案文・note販売・返信文・要約・個人情報の線引きまで、コピペできる依頼文つき。",
+      f"""<h1>AI副業の詰まり解決ガイド一覧</h1><p class="meta">最終確認日：{DATE}</p>
+      <p class="lead">答え：今詰まっている場所のガイドから読んでください。始める前なら<a href="/fukugyo/">AI副業ロードマップ</a>、受注後なら返信文・要約・確認のガイドです。各ガイドに、コピペできる依頼文と失敗例、FAQが入っています。</p>
       <div class="cards">{cards}</div>
       {cta_box("onegai","guides-index","型の本体はnoteの入口記事にあります。")}"""))
     for g in GUIDES:
@@ -653,7 +768,7 @@ def build():
       <h2>2026年12月19日時点</h2>
       <p>このハブは開設直後です。料金の目安は<a href="/ryokin/">料金の選び方</a>に確認日つきでまとめています。次回更新で、公式発表のあった変更点をここに集約します。</p>
       {cta_box("muse","updates","変更に振り回されず仕組みで回す本編はこちらです。")}"""))
-    urls.append(page("/note-guide/","有料記事ガイド｜どれを買えばいいか",
+    urls.append(page("/note-guide/","有料記事ガイド｜AI副業・note販売でどれを買えばいいか",
       "note有料記事の階段ガイド。入口¥500×2からMuse活用完全ガイド¥980、実録¥9,800までの選び方。",
       f"""<h1>有料記事ガイド</h1><p class="meta">最終確認日：{DATE}</p>
       <p class="lead">答え：困りごとが1つなら入口¥500、AI活用を仕組みにしたいなら¥980、サイト運営の全体像が欲しいなら実録¥9,800です。無料ガイドは入口の判断材料、有料記事は自分の仕事・記事にそのまま当てはめる手順と型です。</p>
@@ -671,7 +786,7 @@ def build():
     urls.append(page("/about/","運営について｜AI活用ナビ",
       "AI活用ナビの運営情報。オカピ研究所が、スマホでAIを使う人の詰まり解決ガイドと道具を公開しています。",
       f"""<h1>運営について</h1><p class="meta">最終確認日：{DATE}</p>
-      <p>AI活用ナビは、オカピ研究所が運営する、スマホで仕事・暮らしにAIを使う人のためのガイドと道具のサイトです。</p>
+      <p>AI活用ナビは、オカピ研究所が運営する、AIで稼ごう・副業しようとしている人のためのガイドと道具のサイトです。見本づくり、提案文、note有料記事の導線、受注後の作業の型を、実測数字と一緒に公開しています。</p>
       <p>方針：答えを先頭に置く、コピペできる依頼文を添える、料金・機能は確認日と出典を明記する。</p>
       {proof_band("about-proof", with_image=True)}
       <p>無料記事と有料記事は{note_link("magazine","about")}にあります。</p>"""))
@@ -682,7 +797,7 @@ def build():
     open(os.path.join(OUT,"sitemap.xml"),"w").write("\n".join(sm))
     open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     items="".join(f"<item><title>{html.escape(g[1])}</title><link>{BASE}/guides/{g[0]}/</link><guid>{BASE}/guides/{g[0]}/</guid><description>{html.escape(g[2])}</description></item>" for g in GUIDES)
-    open(os.path.join(OUT,"feed.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>AI活用ナビ</title><link>{BASE}/</link><description>詰まり解決ガイド</description>{items}</channel></rss>')
+    open(os.path.join(OUT,"feed.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>AI活用ナビ</title><link>{BASE}/</link><description>AI副業の詰まり解決ガイド</description>{items}</channel></rss>')
     # icons / verification files (assets/ -> site root)
     assets_dir = os.path.join(os.path.dirname(__file__), "assets")
     for name in ("favicon.ico","favicon-32x32.png","favicon-16x16.png","apple-touch-icon.png","icon-512.png","googlee07fe73b9f8e1428.html","jisseki-ga4.jpg"):

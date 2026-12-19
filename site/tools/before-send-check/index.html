@@ -35,7 +35,7 @@ nav.top{max-width:1120px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap;
 nav.top a{color:#4c4840;text-decoration:none;font-size:13px;font-weight:750;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgb(255 253 248/.65);transition:.2s}
 nav.top a:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
 main{width:100%;max-width:1120px;margin:0 auto;padding:34px 20px 84px;position:relative}
-main::before{content:"GENERATIVE AI GUIDE";position:absolute;top:8px;right:18px;font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--accent2);writing-mode:vertical-rl;opacity:.85}
+main::before{content:"AI SIDE JOB GUIDE";position:absolute;top:8px;right:18px;font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--accent2);writing-mode:vertical-rl;opacity:.85}
 main>*{max-width:780px;position:relative}main>.cards,main>.table-wrap{max-width:none}
 h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.15rem,1.35rem + 3.6vw,3.7rem);line-height:1.22;letter-spacing:.005em;font-weight:800;margin:26px 0 18px;text-wrap:balance;max-width:12.5em}
 h1::after{content:"";display:block;width:72px;height:6px;margin-top:24px;border-radius:99px;background:linear-gradient(90deg,var(--accent2) 0 38%,var(--gold) 38% 68%,var(--accent) 68%)}
@@ -127,10 +127,10 @@ h1{letter-spacing:.02em}
 .value-note{display:block;font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.75}
 @media (max-width:640px){.proof{padding:22px 18px}.proof-grid{grid-template-columns:1fr 1fr}.proof-flex{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "送る前チェック｜AIに貼る前の個人情報点検", "description": "AIに文章を貼る前に、電話番号・メールアドレス・住所らしき表記がないかブラウザ内だけで判定する無料道具。", "url": "https://ai-katsuyo-navi.pages.dev/tools/before-send-check/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "文章は外部に送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。判定はブラウザ内だけで行います。"}}, {"@type": "Question", "name": "これで安全と言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "言えません。機械判定は補助です。名前や条件の組み合わせは自分の目で確認してください。"}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "送る前チェック｜AIに貼る前の個人情報点検", "description": "AIに文章を貼る前に、電話番号・メールアドレス・住所らしき表記がないかブラウザ内だけで判定する無料道具。", "url": "https://ai-katsuyo-navi.pages.dev/tools/before-send-check/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所", "sameAs": ["https://note.com/fresh_okapi3816", "https://note.com/fresh_okapi3816/m/m942e5eb12af0"]}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "文章は外部に送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。判定はブラウザ内だけで行います。"}}, {"@type": "Question", "name": "これで安全と言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "言えません。機械判定は補助です。名前や条件の組み合わせは自分の目で確認してください。"}}]}]</script>
 </head><body>
-<header class="site"><a href="/">AI活用ナビ</a><small>スマホで使う生成AIガイド<br>オカピ研究所</small></header>
-<nav class="top"><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
+<header class="site"><a href="/">AI活用ナビ</a><small>AIで稼ぐ・副業を始める人のガイド<br>オカピ研究所</small></header>
+<nav class="top"><a href="/fukugyo/">AI副業ロードマップ</a><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
 <main><h1>送る前チェック</h1><p class="meta">無料・登録不要｜文章はサーバーに送りません（ブラウザ内判定）</p>
       <p class="lead">答え：AIに貼る文章をここに入れると、電話・メール・郵便番号・住所・金額らしき表記を機械的に点検します。最終判断は自分の目でお願いします。</p>
       <label>点検する文章</label><textarea id="txt" rows="8" placeholder="ここに貼ってください（この文章は外部に送られません）"></textarea>
