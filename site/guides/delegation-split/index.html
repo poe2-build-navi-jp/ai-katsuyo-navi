@@ -1,6 +1,19 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">
+<html lang="ja"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5WHCL02Z3Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5WHCL02Z3Y');
+</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f4efe6">
 <title>全部任せると外れる｜AIに任せる仕事と、自分で握る仕事の分け方｜AI活用ナビ</title>
 <meta name="description" content="AIに丸投げすると仕事が増える理由と、任せる範囲の切り方。判断・事実確認は自分、整形・下書きはAI。">
 <link rel="canonical" href="https://ai-katsuyo-navi.pages.dev/guides/delegation-split/">
@@ -8,36 +21,101 @@
 <meta property="og:description" content="AIに丸投げすると仕事が増える理由と、任せる範囲の切り方。判断・事実確認は自分、整形・下書きはAI。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ai-katsuyo-navi.pages.dev/guides/delegation-split/">
 <style>
-:root{--ink:#20302a;--paper:#fbf7ee;--green:#14532d;--coral:#e4572e;--mustard:#e9b44c;--card:#fff;--mut:#5c6b62;--line:#e5dcc8}
-*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{overflow-wrap:anywhere;margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
-header.site{background:var(--green);color:#fff;padding:14px 16px}header.site a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}
-header.site small{display:block;font-weight:400;font-size:12px;opacity:.85}
-nav.top{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
-nav.top a{color:var(--green);text-decoration:none;font-size:14px;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
-main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:28px;line-height:1.4;margin:8px 0 12px}h2{font-size:21px;border-left:6px solid var(--mustard);padding-left:10px;margin:34px 0 10px}
-h3{font-size:17px;margin:22px 0 6px}.lead{background:#fff;border:2px solid var(--green);border-radius:14px;padding:14px 16px;font-weight:700}
-.meta{color:var(--mut);font-size:13px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.card a{color:var(--green);font-weight:800;text-decoration:none}
-.card p{margin:6px 0 0;font-size:14px;color:var(--mut)}
-pre.prompt{background:#20302a;color:#f5efdd;padding:14px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-size:14px}
-.cta-box{background:#fff7e8;border:1px dashed var(--coral);border-radius:14px;padding:14px 16px;margin:24px 0}
-a.cta{display:inline-block;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;margin-top:8px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-.table-wrap{overflow-x:auto}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
-summary{font-weight:700;cursor:pointer}footer.site{background:#20302a;color:#e8e2d2;padding:24px 16px;font-size:13px}
-footer.site a{color:#f2c879}label{display:block;font-weight:700;margin:14px 0 4px}
-select,textarea,input[type=text]{width:100%;padding:10px;border:1px solid #cbbfa3;border-radius:10px;font-size:16px;background:#fff}
-button.act{background:var(--green);color:#fff;border:0;font-weight:800;padding:12px 20px;border-radius:999px;font-size:16px;margin-top:16px;cursor:pointer}
-.warn{background:#fdeceb;border:1px solid #e8a09a;border-radius:12px;padding:12px 14px}.ok{background:#e9f5ec;border:1px solid #9fc7aa;border-radius:12px;padding:12px 14px}
+:root{--ink:#191817;--paper:#f4efe6;--surface:#fffdf8;--accent:#0d5c4d;--accent2:#c8502e;--gold:#c9a227;--mut:#6f6a60;--line:#ddd3c0;--soft:#ece5d8;--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;overflow-wrap:anywhere;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;background:radial-gradient(circle at 88% -5%,rgb(201 162 39/.18),transparent 34rem),radial-gradient(circle at -10% 22%,rgb(13 92 77/.12),transparent 30rem),linear-gradient(180deg,#f8f3e9,var(--paper) 420px,#f7f2e9)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgb(25 24 23/.10) .7px,transparent .8px);background-size:22px 22px;mask-image:linear-gradient(180deg,black,transparent 520px)}
+::selection{background:#f0d48a}
+a{color:var(--accent);text-underline-offset:3px}
+header.site{position:sticky;top:12px;z-index:30;display:flex;align-items:center;gap:14px;margin:12px max(14px,calc((100% - 1120px)/2)) 0;padding:12px 18px;background:rgb(255 253 248/.82);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgb(221 211 192/.9);border-radius:999px;box-shadow:0 16px 44px rgb(60 48 28/.10)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:900;font-size:19px;letter-spacing:.04em;display:flex;align-items:center;gap:11px}
+header.site a::before{content:"AI";display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#f4efe6;font-size:13px;letter-spacing:.08em;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--gold)}
+header.site small{margin-inline-start:auto;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.14em;text-align:right;line-height:1.5}
+nav.top{max-width:1120px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap;padding:0 20px;position:relative;z-index:2}
+nav.top a{color:#4c4840;text-decoration:none;font-size:13px;font-weight:750;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgb(255 253 248/.65);transition:.2s}
+nav.top a:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
+main{width:100%;max-width:1120px;margin:0 auto;padding:34px 20px 84px;position:relative}
+main::before{content:"GENERATIVE AI GUIDE";position:absolute;top:8px;right:18px;font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--accent2);writing-mode:vertical-rl;opacity:.85}
+main>*{max-width:780px;position:relative}main>.cards,main>.table-wrap{max-width:none}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.15rem,1.35rem + 3.6vw,3.7rem);line-height:1.22;letter-spacing:.005em;font-weight:800;margin:26px 0 18px;text-wrap:balance;max-width:12.5em}
+h1::after{content:"";display:block;width:72px;height:6px;margin-top:24px;border-radius:99px;background:linear-gradient(90deg,var(--accent2) 0 38%,var(--gold) 38% 68%,var(--accent) 68%)}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(1.35rem,1.1rem + .9vw,1.75rem);line-height:1.45;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--ink);letter-spacing:.01em;position:relative}
+h2::before{content:"◆";position:absolute;top:-11px;left:0;background:var(--paper);padding-right:12px;color:var(--accent2);font-size:13px}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 16px}
+.lead{font-size:clamp(1.04rem,.99rem + .4vw,1.22rem);line-height:1.95;color:#f7f1e3;background:linear-gradient(135deg,#123f36,#0d5c4d 58%,#174f43);border-radius:28px;padding:28px 30px;margin:26px 0 10px;box-shadow:0 26px 54px rgb(13 60 50/.24);position:relative;overflow:hidden}
+.lead::after{content:"";position:absolute;right:-44px;bottom:-64px;width:180px;height:180px;border:1px solid rgb(247 241 227/.28);border-radius:50%;box-shadow:0 0 0 28px rgb(247 241 227/.05),0 0 0 58px rgb(247 241 227/.04)}
+.meta{display:inline-flex;color:var(--accent);background:#e7ddc8;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px;margin:22px 0;counter-reset:card}
+.card{counter-increment:card;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-height:168px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.card::before{content:counter(card,decimal-leading-zero);color:var(--accent2);font-family:Georgia,serif;font-size:28px;font-style:italic;line-height:1;margin-bottom:16px}
+.card::after{content:"→";position:absolute;right:20px;bottom:18px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);transition:.25s}
+.card:hover{transform:translateY(-5px) rotate(-.2deg);box-shadow:0 24px 48px rgb(60 48 28/.13);border-color:#c8b995}
+.card:hover::after{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card a{color:var(--ink);font-size:17px;font-weight:850;text-decoration:none;line-height:1.55;display:block;padding-right:28px}
+.card a:hover{color:var(--accent)}
+.card p{margin:8px 0 0;font-size:14px;color:var(--mut);line-height:1.75;padding-right:34px}
+pre.prompt{background:#171816;color:#f0eadb;padding:24px;border-radius:20px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.85;box-shadow:0 22px 44px rgb(25 24 23/.18);border-top:8px solid var(--gold)}
+.cta-box{background:var(--ink);color:#f4efe6;border-radius:28px;padding:28px;margin:34px 0;box-shadow:0 24px 50px rgb(25 24 23/.20);background-image:radial-gradient(circle at 92% 0,rgb(201 162 39/.35),transparent 16rem)}
+.cta-box p{margin:0;font-size:17px;font-weight:700}
+a.cta{display:inline-flex;align-items:center;gap:8px;background:#f0d48a;color:var(--ink);font-weight:900;text-decoration:none;padding:13px 21px;border-radius:999px;margin-top:18px;transition:.2s}
+a.cta:hover{background:#fff;transform:translateY(-2px)}
+a.cta::after{content:"→"}
+footer.site a.cta{background:transparent;color:#f0d48a;padding:0;margin:0}
+footer.site a.cta::after{content:""}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fffdf8;margin:22px 0;box-shadow:0 16px 38px rgb(60 48 28/.07)}
+table{width:100%;border-collapse:collapse;background:#fffdf8;font-size:14.5px;min-width:520px}
+th,td{padding:15px 17px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#f4efe6;font-size:13px;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 20px;margin:11px 0}
+summary{font-weight:800;cursor:pointer;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent2);font-size:20px;line-height:1}
+details[open ] summary::after{content:"−"}
+details p{padding-bottom:15px;color:#45413a}
+footer.site{background:#141311;color:#cfc9bb;padding:54px max(20px,calc((100% - 1120px)/2));font-size:13.5px;line-height:1.9}
+footer.site::before{content:"AI活用ナビ";display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:34px;font-weight:800;color:#f4efe6;margin-bottom:18px}
+footer.site a{color:#fff}
+label{display:block;font-weight:800;margin:22px 0 7px;font-size:14px}
+select,textarea,input[type=text]{width:100%;padding:14px 16px;border:1px solid #d8cdb6;border-radius:16px;font-size:16px;background:#fffdf8;color:var(--ink);box-shadow:inset 0 1px 0 #fff}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:2px;border-color:transparent}
+button.act{background:var(--accent2);color:#fff;border:0;font-weight:900;padding:15px 28px;border-radius:999px;font-size:15px;margin-top:22px;cursor:pointer;transition:.2s;box-shadow:0 12px 26px rgb(200 80 46/.26)}
+button.act:hover{background:var(--ink);transform:translateY(-2px)}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:26px 0}.toc strong{font-size:13px;letter-spacing:.14em;color:var(--accent2)}.toc ol{margin:10px 0 0;padding-left:22px}.toc li{margin:5px 0}.toc a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.toc a:hover{color:var(--accent)}
+.warn{background:#fdf0ec;border:1px solid #efc4b8;border-radius:16px;padding:17px 19px}
+.ok{background:#eaf4ef;border:1px solid #b9d8c6;border-radius:16px;padding:17px 19px}
+@media (max-width:640px){header.site{top:8px;margin-inline:10px;padding:10px 14px}header.site small{display:none}main{padding:24px 18px 72px}main::before{display:none}.lead{padding:23px 22px;border-radius:24px}.card{padding:20px;min-height:150px}nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:16px}nav.top a{white-space:nowrap}nav.top::-webkit-scrollbar{display:none}h1{max-width:none;font-size:2.05rem;line-height:1.3}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* TCD-inspired refinement: airy, editorial, thin rules */
+body{background:linear-gradient(180deg,#fbf8f1,#f4efe6 520px,#f8f4ec)}
+header.site{box-shadow:0 10px 34px rgb(60 48 28/.07)}
+main{padding-top:48px}
+h1{letter-spacing:.02em}
+.lead{box-shadow:0 30px 60px rgb(13 60 50/.20)}
+.hero-visual{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;max-width:none;margin:34px 0 8px}
+.hero-visual div{border-radius:28px;min-height:220px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative}
+.hero-visual .hv-main{background:radial-gradient(circle at 82% 18%,rgb(240 212 138/.9),transparent 9rem),linear-gradient(140deg,#1d1c1a,#0d5c4d 72%);color:#f7f1e3}
+.hero-visual .hv-main::before{content:"";position:absolute;inset:auto -30px -70px auto;width:220px;height:220px;border:1px solid rgb(247 241 227/.35);border-radius:50%;box-shadow:0 0 0 34px rgb(247 241 227/.06),0 0 0 70px rgb(247 241 227/.04)}
+.hero-visual .hv-side{background:linear-gradient(160deg,#e9dfca,#d8c9a8);color:#2a2721}
+.hero-visual small{font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.hero-visual strong{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.3rem);line-height:1.35;margin-top:10px;position:relative}
+.hero-visual span{font-size:13.5px;opacity:.85;margin-top:8px;position:relative}
+.card{border-top:6px solid #d8c9a8}
+.card:nth-child(3n+2){border-top-color:var(--accent)}
+.card:nth-child(3n){border-top-color:var(--accent2)}
+@media (max-width:640px){main{padding-top:28px}.hero-visual{grid-template-columns:1fr}.hero-visual div{min-height:180px}.hero-visual .hv-side{min-height:140px}}
+
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.card,.cta-box,details{animation:rise .7s both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "全部任せると外れる｜AIに任せる仕事と、自分で握る仕事の分け方", "description": "AIに丸投げすると仕事が増える理由と、任せる範囲の切り方。判断・事実確認は自分、整形・下書きはAI。", "url": "https://ai-katsuyo-navi.pages.dev/guides/delegation-split/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どこまで任せてよいか迷ったら？", "acceptedAnswer": {"@type": "Answer", "text": "間違えたときの損害で決めてください。損害が大きい工程ほど自分で握ります。"}}, {"@type": "Question", "name": "AIの答えを信じていい場面は？", "acceptedAnswer": {"@type": "Answer", "text": "候補出しや言い換えのように、正解が1つでない場面です。事実は出典で確認してください。"}}, {"@type": "Question", "name": "任せる範囲は広げられますか？", "acceptedAnswer": {"@type": "Answer", "text": "型が安定した工程から少しずつ広げてください。一度に全部は外れます。"}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "全部任せると外れる｜AIに任せる仕事と、自分で握る仕事の分け方", "description": "AIに丸投げすると仕事が増える理由と、任せる範囲の切り方。判断・事実確認は自分、整形・下書きはAI。", "url": "https://ai-katsuyo-navi.pages.dev/guides/delegation-split/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どこまで任せてよいか迷ったら？", "acceptedAnswer": {"@type": "Answer", "text": "間違えたときの損害で決めてください。損害が大きい工程ほど自分で握ります。"}}, {"@type": "Question", "name": "AIの答えを信じていい場面は？", "acceptedAnswer": {"@type": "Answer", "text": "候補出しや言い換えのように、正解が1つでない場面です。事実は出典で確認してください。"}}, {"@type": "Question", "name": "任せる範囲は広げられますか？", "acceptedAnswer": {"@type": "Answer", "text": "型が安定した工程から少しずつ広げてください。一度に全部は外れます。"}}, {"@type": "Question", "name": "任せた方が遅くなったと感じたら？", "acceptedAnswer": {"@type": "Answer", "text": "依頼文の条件が足りないか、工程の切り方が大きすぎる可能性があります。渡す範囲を半分にし、完成の形と条件を先に書いて、もう一度小さく試してください。記録を残すと、次に同じ仕事を任せるときに条件を足しやすくなります。遅くなった理由を感覚で終わらせないことが大切です。"}}, {"@type": "Question", "name": "チームで使うときの線引きは？", "acceptedAnswer": {"@type": "Answer", "text": "個人の判断で広げず、扱ってよい情報と最終確認の担当を先に決めてください。誰が数字と約束を確認するかが曖昧だと、任せるほど事故が増えます。線引きを共有しておくと、担当者が変わっても同じ基準で使えます。確認担当と扱える情報の範囲は、文章で残してください。"}}]}]</script>
 </head><body>
-<header class="site"><a href="/">AI活用ナビ</a><small>スマホで仕事・暮らしにAIを使う人の、詰まり解決ガイドと道具｜オカピ研究所</small></header>
+<header class="site"><a href="/">AI活用ナビ</a><small>スマホで使う生成AIガイド<br>オカピ研究所</small></header>
 <nav class="top"><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
-<main><h1>全部任せると外れる｜AIに任せる仕事と、自分で握る仕事の分け方</h1><p class="meta">最終確認日：2026年12月19日｜運営：オカピ研究所</p><p class="lead">答え：下書き・整形・候補出しはAI、判断・事実確認・最終決定は自分。この線引きで仕事が増えなくなります。</p><h2>丸投げで増えるのは、直しの仕事です</h2><p>目的も条件も渡さずに完成品を求めると、出てきたものを直す仕事が増えます。任せるのは工程の一部に切ってください。</p><div class="cta-box"><p>この先の具体的な手順と型は、noteの有料記事にまとめています。まずは入口の1本からどうぞ。</p><a class="cta" data-cta="onegai" href="https://note.com/fresh_okapi3816/n/n0a0c4b2a9a64?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=delegation-split" target="_blank" rel="noopener">AIへのお願い文10選（¥500）</a></div><h2>任せてよい工程、握る工程</h2><p>任せてよいのは、候補出し・下書き・整形・要約・点検。握るのは、方針決定・数字の確定・相手への約束・公開判断です。</p><h2>任せる前に、完成の形を決めてください</h2><p>『箇条書き5点、300字以内』のように完成形を先に決めると、直しが減ります。依頼文メーカーで型を作れます。</p><h2>コピペできる依頼文</h2><pre class="prompt">次の仕事を、AIに任せてよい工程と、私が判断すべき工程に分けてください。
+<main><h1>全部任せると外れる｜AIに任せる仕事と、自分で握る仕事の分け方</h1><p class="meta">最終確認日：2026年12月19日｜運営：オカピ研究所</p><p class="lead">答え：下書き・整形・候補出しはAI、判断・事実確認・最終決定は自分。この線引きで仕事が増えなくなります。</p><nav class="toc"><strong>目次</strong><ol><li><a href="#s1">丸投げで増えるのは、直しの仕事です</a></li><li><a href="#s2">任せてよい工程、握る工程</a></li><li><a href="#s3">任せる前に、完成の形を決めてください</a></li><li><a href="#s4">仕事を工程に割る、具体的な切り方</a></li><li><a href="#s5">任せた結果の受け取り方を決めておく</a></li><li><a href="#s6">任せる範囲を広げるときの試し方</a></li><li><a href="#prompt">コピペできる依頼文</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1">丸投げで増えるのは、直しの仕事です</h2><p>目的も条件も渡さずに完成品を求めると、出てきたものを直す仕事が増えます。任せるのは工程の一部に切ってください。</p><div class="cta-box"><p>この先の具体的な手順と型は、noteの有料記事にまとめています。まずは入口の1本からどうぞ。</p><a class="cta" data-cta="onegai" href="https://note.com/fresh_okapi3816/n/n0a0c4b2a9a64?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=delegation-split" target="_blank" rel="noopener">AIへのお願い文10選（¥500）</a></div><h2 id="s2">任せてよい工程、握る工程</h2><p>任せてよいのは、候補出し・下書き・整形・要約・点検。握るのは、方針決定・数字の確定・相手への約束・公開判断です。</p><h2 id="s3">任せる前に、完成の形を決めてください</h2><p>『箇条書き5点、300字以内』のように完成形を先に決めると、直しが減ります。依頼文メーカーで型を作れます。</p><h2 id="s4">仕事を工程に割る、具体的な切り方</h2><p>例えば企画書なら、1）材料集めと候補出し、2）構成案づくり、3）下書き、4）数字と約束の確定、5）提出判断、に割れます。AIに渡すのは1）〜3）のたたき台までで、4）と5）は自分で握ってください。失敗例は「企画書を完成させて」と一括で頼み、根拠のない数字まで入った文章を直す羽目になることです。工程ごとに渡すと、直す場所が小さくなります。例えば材料集めでは出典の有無を、構成案では順番の妥当性を、それぞれ分けて確認できるため、どこで判断がずれたのかも追いやすくなります。丸投げでは、その切り分け自体ができなくなります。</p><h2 id="s5">任せた結果の受け取り方を決めておく</h2><p>AIの出力をそのまま採用せず、<strong>採用・修正・却下</strong>の3つに分けて受け取ってください。手順は、1）目的に合っているか見る、2）数字と固有名詞を元の資料で確かめる、3）自分の言葉に直す部分を決める、の順です。例えば候補が10個出たら、全部使おうとせず、条件に合う3個だけ残してください。選ぶ作業を省くと、後で迷いが増えます。受け取りの基準を先に決めておくと、出力の良し悪しをその場の印象で判断せずに済みます。修正が多い工程は、次回の依頼文に条件として戻してください。</p><h2 id="s6">任せる範囲を広げるときの試し方</h2><p>新しい工程を任せるときは、いきなり本番で使わず、小さな仕事で1回試してください。例えば返信文なら、まず社内向けの軽い連絡で試し、直しが少なければ取引先向けにも広げます。注意点は、試す仕事の損害が小さいことと、直した箇所を記録することです。直しが毎回同じ場所なら、依頼文に条件を1行足してください。試した結果は、うまくいった依頼文と一緒に保存してください。次に同じ種類の仕事が来たとき、ゼロから考え直さずに済み、任せる範囲も少しずつ広げられます。</p><h2 id="prompt">コピペできる依頼文</h2><pre class="prompt">次の仕事を、AIに任せてよい工程と、私が判断すべき工程に分けてください。
 仕事：（内容）
-任せる工程は、依頼文の形にして出してください。判断が要る工程は、何を決めればよいか質問の形で出してください。</pre><p>依頼文は<a href="/tools/prompt-maker/">依頼文メーカー</a>でも業務別に組み立てられます。送る前には<a href="/tools/before-send-check/">送る前チェック</a>で個人情報の混入を点検してください。</p><h2>よくある質問</h2><details><summary>どこまで任せてよいか迷ったら？</summary><p>間違えたときの損害で決めてください。損害が大きい工程ほど自分で握ります。</p></details><details><summary>AIの答えを信じていい場面は？</summary><p>候補出しや言い換えのように、正解が1つでない場面です。事実は出典で確認してください。</p></details><details><summary>任せる範囲は広げられますか？</summary><p>型が安定した工程から少しずつ広げてください。一度に全部は外れます。</p></details><div class="cta-box"><p>AI活用を仕組みとして回したい方は、末尾のこちらが本編です。</p><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=delegation-split" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div><p><a href="/guides/">詰まり解決ガイド一覧へ戻る</a>／<a href="/note-guide/">有料記事ガイド</a></p></main>
+任せる工程は、依頼文の形にして出してください。判断が要る工程は、何を決めればよいか質問の形で出してください。</pre><p>依頼文は<a href="/tools/prompt-maker/">依頼文メーカー</a>でも業務別に組み立てられます。送る前には<a href="/tools/before-send-check/">送る前チェック</a>で個人情報の混入を点検してください。</p><h2 id="faq">よくある質問</h2><details><summary>どこまで任せてよいか迷ったら？</summary><p>間違えたときの損害で決めてください。損害が大きい工程ほど自分で握ります。</p></details><details><summary>AIの答えを信じていい場面は？</summary><p>候補出しや言い換えのように、正解が1つでない場面です。事実は出典で確認してください。</p></details><details><summary>任せる範囲は広げられますか？</summary><p>型が安定した工程から少しずつ広げてください。一度に全部は外れます。</p></details><details><summary>任せた方が遅くなったと感じたら？</summary><p>依頼文の条件が足りないか、工程の切り方が大きすぎる可能性があります。渡す範囲を半分にし、完成の形と条件を先に書いて、もう一度小さく試してください。記録を残すと、次に同じ仕事を任せるときに条件を足しやすくなります。遅くなった理由を感覚で終わらせないことが大切です。</p></details><details><summary>チームで使うときの線引きは？</summary><p>個人の判断で広げず、扱ってよい情報と最終確認の担当を先に決めてください。誰が数字と約束を確認するかが曖昧だと、任せるほど事故が増えます。線引きを共有しておくと、担当者が変わっても同じ基準で使えます。確認担当と扱える情報の範囲は、文章で残してください。</p></details><h2>関連ガイド</h2><div class="cards"><div class="card"><a href="/guides/wall-bounce/">AIを「壁打ち相手」にする｜考える時間を短くする使い方</a></div><div class="card"><a href="/guides/compare-method/">AIに「比べさせる」と迷う時間が短くなる｜比較の3つの型</a></div><div class="card"><a href="/guides/prompt-template/">AIへのお願い文の型｜毎回ゼロから頼むのをやめるテンプレート化</a></div></div><div class="cta-box"><p>AI活用を仕組みとして回したい方は、末尾のこちらが本編です。</p><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=delegation-split" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div><p><a href="/guides/">詰まり解決ガイド一覧へ戻る</a>／<a href="/note-guide/">有料記事ガイド</a></p></main>
 <footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：2026年12月19日</p>
 <p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／<a class="cta" data-cta="magazine" href="https://note.com/fresh_okapi3816/m/m942e5eb12af0?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener">noteマガジン「AI活用」</a></p>
 <p>料金・機能は各社の公式ページで申し込み前にご確認ください。順位や成果を保証するものではありません。</p></footer>

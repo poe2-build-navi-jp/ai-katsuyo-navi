@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5WHCL02Z3Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5WHCL02Z3Y');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f4efe6">
+<title>ChatGPTの嘘は出典で見分ける｜ハルシネーション確認の手順｜AI活用ナビ</title>
+<meta name="description" content="ChatGPTのハルシネーション（もっともらしい誤り）は、数字・日付・固有名詞を抜き出し、出典を開いて確かめる手順で見分けます。確認の順番とコピペ依頼文。">
+<link rel="canonical" href="https://ai-katsuyo-navi.pages.dev/guides/chatgpt-uso/">
+<meta property="og:title" content="ChatGPTの嘘は出典で見分ける｜ハルシネーション確認の手順｜AI活用ナビ">
+<meta property="og:description" content="ChatGPTのハルシネーション（もっともらしい誤り）は、数字・日付・固有名詞を抜き出し、出典を開いて確かめる手順で見分けます。確認の順番とコピペ依頼文。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ai-katsuyo-navi.pages.dev/guides/chatgpt-uso/">
+<style>
+:root{--ink:#191817;--paper:#f4efe6;--surface:#fffdf8;--accent:#0d5c4d;--accent2:#c8502e;--gold:#c9a227;--mut:#6f6a60;--line:#ddd3c0;--soft:#ece5d8;--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;overflow-wrap:anywhere;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;background:radial-gradient(circle at 88% -5%,rgb(201 162 39/.18),transparent 34rem),radial-gradient(circle at -10% 22%,rgb(13 92 77/.12),transparent 30rem),linear-gradient(180deg,#f8f3e9,var(--paper) 420px,#f7f2e9)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgb(25 24 23/.10) .7px,transparent .8px);background-size:22px 22px;mask-image:linear-gradient(180deg,black,transparent 520px)}
+::selection{background:#f0d48a}
+a{color:var(--accent);text-underline-offset:3px}
+header.site{position:sticky;top:12px;z-index:30;display:flex;align-items:center;gap:14px;margin:12px max(14px,calc((100% - 1120px)/2)) 0;padding:12px 18px;background:rgb(255 253 248/.82);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgb(221 211 192/.9);border-radius:999px;box-shadow:0 16px 44px rgb(60 48 28/.10)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:900;font-size:19px;letter-spacing:.04em;display:flex;align-items:center;gap:11px}
+header.site a::before{content:"AI";display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#f4efe6;font-size:13px;letter-spacing:.08em;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--gold)}
+header.site small{margin-inline-start:auto;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.14em;text-align:right;line-height:1.5}
+nav.top{max-width:1120px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap;padding:0 20px;position:relative;z-index:2}
+nav.top a{color:#4c4840;text-decoration:none;font-size:13px;font-weight:750;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgb(255 253 248/.65);transition:.2s}
+nav.top a:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
+main{width:100%;max-width:1120px;margin:0 auto;padding:34px 20px 84px;position:relative}
+main::before{content:"GENERATIVE AI GUIDE";position:absolute;top:8px;right:18px;font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--accent2);writing-mode:vertical-rl;opacity:.85}
+main>*{max-width:780px;position:relative}main>.cards,main>.table-wrap{max-width:none}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.15rem,1.35rem + 3.6vw,3.7rem);line-height:1.22;letter-spacing:.005em;font-weight:800;margin:26px 0 18px;text-wrap:balance;max-width:12.5em}
+h1::after{content:"";display:block;width:72px;height:6px;margin-top:24px;border-radius:99px;background:linear-gradient(90deg,var(--accent2) 0 38%,var(--gold) 38% 68%,var(--accent) 68%)}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(1.35rem,1.1rem + .9vw,1.75rem);line-height:1.45;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--ink);letter-spacing:.01em;position:relative}
+h2::before{content:"◆";position:absolute;top:-11px;left:0;background:var(--paper);padding-right:12px;color:var(--accent2);font-size:13px}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 16px}
+.lead{font-size:clamp(1.04rem,.99rem + .4vw,1.22rem);line-height:1.95;color:#f7f1e3;background:linear-gradient(135deg,#123f36,#0d5c4d 58%,#174f43);border-radius:28px;padding:28px 30px;margin:26px 0 10px;box-shadow:0 26px 54px rgb(13 60 50/.24);position:relative;overflow:hidden}
+.lead::after{content:"";position:absolute;right:-44px;bottom:-64px;width:180px;height:180px;border:1px solid rgb(247 241 227/.28);border-radius:50%;box-shadow:0 0 0 28px rgb(247 241 227/.05),0 0 0 58px rgb(247 241 227/.04)}
+.meta{display:inline-flex;color:var(--accent);background:#e7ddc8;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px;margin:22px 0;counter-reset:card}
+.card{counter-increment:card;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-height:168px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.card::before{content:counter(card,decimal-leading-zero);color:var(--accent2);font-family:Georgia,serif;font-size:28px;font-style:italic;line-height:1;margin-bottom:16px}
+.card::after{content:"→";position:absolute;right:20px;bottom:18px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);transition:.25s}
+.card:hover{transform:translateY(-5px) rotate(-.2deg);box-shadow:0 24px 48px rgb(60 48 28/.13);border-color:#c8b995}
+.card:hover::after{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card a{color:var(--ink);font-size:17px;font-weight:850;text-decoration:none;line-height:1.55;display:block;padding-right:28px}
+.card a:hover{color:var(--accent)}
+.card p{margin:8px 0 0;font-size:14px;color:var(--mut);line-height:1.75;padding-right:34px}
+pre.prompt{background:#171816;color:#f0eadb;padding:24px;border-radius:20px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.85;box-shadow:0 22px 44px rgb(25 24 23/.18);border-top:8px solid var(--gold)}
+.cta-box{background:var(--ink);color:#f4efe6;border-radius:28px;padding:28px;margin:34px 0;box-shadow:0 24px 50px rgb(25 24 23/.20);background-image:radial-gradient(circle at 92% 0,rgb(201 162 39/.35),transparent 16rem)}
+.cta-box p{margin:0;font-size:17px;font-weight:700}
+a.cta{display:inline-flex;align-items:center;gap:8px;background:#f0d48a;color:var(--ink);font-weight:900;text-decoration:none;padding:13px 21px;border-radius:999px;margin-top:18px;transition:.2s}
+a.cta:hover{background:#fff;transform:translateY(-2px)}
+a.cta::after{content:"→"}
+footer.site a.cta{background:transparent;color:#f0d48a;padding:0;margin:0}
+footer.site a.cta::after{content:""}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fffdf8;margin:22px 0;box-shadow:0 16px 38px rgb(60 48 28/.07)}
+table{width:100%;border-collapse:collapse;background:#fffdf8;font-size:14.5px;min-width:520px}
+th,td{padding:15px 17px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#f4efe6;font-size:13px;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 20px;margin:11px 0}
+summary{font-weight:800;cursor:pointer;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent2);font-size:20px;line-height:1}
+details[open ] summary::after{content:"−"}
+details p{padding-bottom:15px;color:#45413a}
+footer.site{background:#141311;color:#cfc9bb;padding:54px max(20px,calc((100% - 1120px)/2));font-size:13.5px;line-height:1.9}
+footer.site::before{content:"AI活用ナビ";display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:34px;font-weight:800;color:#f4efe6;margin-bottom:18px}
+footer.site a{color:#fff}
+label{display:block;font-weight:800;margin:22px 0 7px;font-size:14px}
+select,textarea,input[type=text]{width:100%;padding:14px 16px;border:1px solid #d8cdb6;border-radius:16px;font-size:16px;background:#fffdf8;color:var(--ink);box-shadow:inset 0 1px 0 #fff}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:2px;border-color:transparent}
+button.act{background:var(--accent2);color:#fff;border:0;font-weight:900;padding:15px 28px;border-radius:999px;font-size:15px;margin-top:22px;cursor:pointer;transition:.2s;box-shadow:0 12px 26px rgb(200 80 46/.26)}
+button.act:hover{background:var(--ink);transform:translateY(-2px)}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:26px 0}.toc strong{font-size:13px;letter-spacing:.14em;color:var(--accent2)}.toc ol{margin:10px 0 0;padding-left:22px}.toc li{margin:5px 0}.toc a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.toc a:hover{color:var(--accent)}
+.warn{background:#fdf0ec;border:1px solid #efc4b8;border-radius:16px;padding:17px 19px}
+.ok{background:#eaf4ef;border:1px solid #b9d8c6;border-radius:16px;padding:17px 19px}
+@media (max-width:640px){header.site{top:8px;margin-inline:10px;padding:10px 14px}header.site small{display:none}main{padding:24px 18px 72px}main::before{display:none}.lead{padding:23px 22px;border-radius:24px}.card{padding:20px;min-height:150px}nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:16px}nav.top a{white-space:nowrap}nav.top::-webkit-scrollbar{display:none}h1{max-width:none;font-size:2.05rem;line-height:1.3}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* TCD-inspired refinement: airy, editorial, thin rules */
+body{background:linear-gradient(180deg,#fbf8f1,#f4efe6 520px,#f8f4ec)}
+header.site{box-shadow:0 10px 34px rgb(60 48 28/.07)}
+main{padding-top:48px}
+h1{letter-spacing:.02em}
+.lead{box-shadow:0 30px 60px rgb(13 60 50/.20)}
+.hero-visual{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;max-width:none;margin:34px 0 8px}
+.hero-visual div{border-radius:28px;min-height:220px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative}
+.hero-visual .hv-main{background:radial-gradient(circle at 82% 18%,rgb(240 212 138/.9),transparent 9rem),linear-gradient(140deg,#1d1c1a,#0d5c4d 72%);color:#f7f1e3}
+.hero-visual .hv-main::before{content:"";position:absolute;inset:auto -30px -70px auto;width:220px;height:220px;border:1px solid rgb(247 241 227/.35);border-radius:50%;box-shadow:0 0 0 34px rgb(247 241 227/.06),0 0 0 70px rgb(247 241 227/.04)}
+.hero-visual .hv-side{background:linear-gradient(160deg,#e9dfca,#d8c9a8);color:#2a2721}
+.hero-visual small{font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.hero-visual strong{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.3rem);line-height:1.35;margin-top:10px;position:relative}
+.hero-visual span{font-size:13.5px;opacity:.85;margin-top:8px;position:relative}
+.card{border-top:6px solid #d8c9a8}
+.card:nth-child(3n+2){border-top-color:var(--accent)}
+.card:nth-child(3n){border-top-color:var(--accent2)}
+@media (max-width:640px){main{padding-top:28px}.hero-visual{grid-template-columns:1fr}.hero-visual div{min-height:180px}.hero-visual .hv-side{min-height:140px}}
+
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.card,.cta-box,details{animation:rise .7s both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "ChatGPTの嘘は出典で見分ける｜ハルシネーション確認の手順", "description": "ChatGPTのハルシネーション（もっともらしい誤り）は、数字・日付・固有名詞を抜き出し、出典を開いて確かめる手順で見分けます。確認の順番とコピペ依頼文。", "url": "https://ai-katsuyo-navi.pages.dev/guides/chatgpt-uso/", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "オカピ研究所"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPTに「出典を付けて」と頼めば安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "安全とは言えません。存在しない出典を作る場合があるため、リンクを開いて実在と中身の2点を確かめてください。"}}, {"@type": "Question", "name": "検索機能を使えば嘘はなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なくなりません。公式ヘルプは引用が不完全・古い・誤っている場合があると案内しています。引用先を開く確認が要ります。"}}, {"@type": "Question", "name": "全文を確認する時間がない場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "数字・日付・固有名詞の3点だけを抜き出して確かめてください。外れたら困る場所への集中が現実的な手順です。"}}, {"@type": "Question", "name": "間違いを見つけたら、どう直させますか？", "acceptedAnswer": {"@type": "Answer", "text": "正解が書かれた公式資料を渡して答え直させるか、その文を削ってください。聞き直しだけでは同じ誤りが返る場合があります。"}}, {"@type": "Question", "name": "アイデア出しでも確認は要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "正解が1つに決まらない作業では影響は小さくなります。数字と名前を事実として使う段階で確認してください。"}}]}]</script>
+</head><body>
+<header class="site"><a href="/">AI活用ナビ</a><small>スマホで使う生成AIガイド<br>オカピ研究所</small></header>
+<nav class="top"><a href="/hajimekata/">はじめ方</a><a href="/hikaku/">AI比較</a><a href="/ryokin/">料金の選び方</a><a href="/guides/">詰まり解決ガイド</a><a href="/tools/prompt-maker/">依頼文メーカー</a><a href="/tools/before-send-check/">送る前チェック</a><a href="/updates/">今週の変更点</a><a href="/note-guide/">有料記事ガイド</a></nav>
+<main><h1>ChatGPTの嘘は出典で見分ける｜ハルシネーション確認の手順</h1><p class="meta">最終確認日：2026年12月19日｜運営：オカピ研究所</p><p class="lead">答え：ChatGPTの回答は、数字・日付・固有名詞の3点を抜き出し、出典のリンクを開いて中身と突き合わせると、嘘を見分けられます。全文を疑う必要はありません。外れたら困る場所だけを確認してください。</p><nav class="toc"><strong>目次</strong><ol><li><a href="#s1">嘘を見分ける確認は、出典を開くことから始めてください</a></li><li><a href="#s2">数字・日付・固有名詞の3点だけを先に抜き出してください</a></li><li><a href="#s3">出典のリンクは、実在と中身の2点を確かめてください</a></li><li><a href="#s4">検索付きの回答も、引用先を開いて確かめてください</a></li><li><a href="#s5">根拠が弱い文は、資料を渡して答え直させてください</a></li><li><a href="#s6">公式ヘルプの案内を、確認の基準にしてください</a></li><li><a href="#prompt">コピペできる依頼文</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1">嘘を見分ける確認は、出典を開くことから始めてください</h2><p>ハルシネーションは、事実と違う内容をもっともらしい文章で出す現象です。OpenAIの公式ヘルプは、ChatGPTが誤った内容や誤解を招く内容を出すことがあり、間違っているときでも自信があるように聞こえる場合があると説明しています。文章の滑らかさは正しさの証拠になりません。確認の入口は、回答に付いた出典を開くことです。出典がない回答は、根拠の置き場所が分からない文章として扱ってください。たとえば補助金の金額を聞いた回答に出典がなければ、金額の文だけを切り離し、官公庁の案内ページで金額を確かめてから使ってください。</p><div class="cta-box"><p>この先の具体的な手順と型は、noteの有料記事にまとめています。まずは入口の1本からどうぞ。</p><a class="cta" data-cta="onegai" href="https://note.com/fresh_okapi3816/n/n0a0c4b2a9a64?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=chatgpt-uso" target="_blank" rel="noopener">AIへのお願い文10選（¥500）</a></div><h2 id="s2">数字・日付・固有名詞の3点だけを先に抜き出してください</h2><p>全文を均等に疑うと時間が足りません。先に抜き出すのは、金額・割合・件数の数字、施行日・発売日・締切の日付、会社名・制度名・人名の固有名詞の3点です。たとえば制度の説明なら、条文番号と金額の上限と対象範囲が確認の中心になります。アイデア出しと言い換えは正解が1つに決まらない作業です。確認の力は、数字と名前が並ぶ文へ集中させてください。抜き出した3点は、メモに一覧で残すと確認漏れが減ります。確認済みの文には印を付け、残りの文だけを次の作業へ回してください。</p><h2 id="s3">出典のリンクは、実在と中身の2点を確かめてください</h2><p>出典が付いていても安心はできません。OpenAIの公式ヘルプは、存在しない引用・研究・出典を作ってしまう場合があると明記しています。確認は2点です。1点目はリンク先のページが実在するかです。2点目は、そのページに回答と同じ内容が書かれているかです。ページが開けても、書かれている数字が回答と違う失敗は起きます。リンクの有無ではなく、開いた中身で判定してください。著者名と発行年が書かれた引用でも、検索で実在を確かめるまでは材料にしないでください。実在しない論文名は、引用の形だけが整っている場合があります。</p><h2 id="s4">検索付きの回答も、引用先を開いて確かめてください</h2><p>検索機能を使った回答には引用が付きます。OpenAIの公式ヘルプは、検索結果と引用は不完全・古い・誤っている場合があると案内しています。料金と仕様の確認では、引用先が提供元の公式ページかを見てください。古い記事を引用した回答は、改定前の価格を現在の価格として出す失敗につながります。引用先の公開日と更新日も、開いた画面で一緒に確かめてください。引用先が個人のブログ記事の場合は、提供元の公式ページでも同じ内容を確かめてください。確認先を公式へ寄せるほど、古い情報の混入は減ります。</p><h2 id="s5">根拠が弱い文は、資料を渡して答え直させてください</h2><p>出典が開けない文と、出典の中身と合わない文は、そのまま使わないでください。直し方は2つあります。1つ目は、正解が書かれた公式資料を貼り、資料の範囲だけで答え直させる方法です。2つ目は、その文を削り、確認できた文だけで文章を組み直す方法です。「本当に合っていますか」と聞き直すだけでは、同じ誤りが自信のある文面で返る場合があります。材料を渡すか、文を落とすかで決着させてください。資料を渡すときは、資料の発行日と版も一緒に伝えてください。古い版と新しい版が混ざると、答え直しでも古い数字が残る場合があります。</p><h2 id="s6">公式ヘルプの案内を、確認の基準にしてください</h2><p>OpenAIの公式ヘルプは、ChatGPTを最終の情報源ではなく最初の下書きとして使い、引用・データ・技術的な情報は必ず確認するよう案内しています。基準の置き場所は公式ヘルプです。https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth 仕事で使う文章は、送信と公開の前に数字・日付・固有名詞の3点を出典と突き合わせてください。確認した出典のURLは、文章の控えと一緒に残すと後日の見直しが速くなります。確認の記録は、誰がいつ確かめたかまで書くと引き継ぎに使えます。社外へ出す文章では、この記録が説明の材料になります。</p><h2 id="prompt">コピペできる依頼文</h2><pre class="prompt">次の回答について、確認が必要な場所を抜き出してください。
+1）数字・日付・固有名詞を含む文を一覧にする
+2）各文について、確かめるべき一次情報の種類を書く（公式サイト、官公庁の資料、提供元のヘルプ）
+3）出典が示されていない文には「出典なし」と付ける
+推測で出典を作らないでください。
+
+（ここにChatGPTの回答）</pre><p>依頼文は<a href="/tools/prompt-maker/">依頼文メーカー</a>でも業務別に組み立てられます。送る前には<a href="/tools/before-send-check/">送る前チェック</a>で個人情報の混入を点検してください。</p><h2 id="faq">よくある質問</h2><details><summary>ChatGPTに「出典を付けて」と頼めば安全ですか？</summary><p>安全とは言えません。存在しない出典を作る場合があるため、リンクを開いて実在と中身の2点を確かめてください。</p></details><details><summary>検索機能を使えば嘘はなくなりますか？</summary><p>なくなりません。公式ヘルプは引用が不完全・古い・誤っている場合があると案内しています。引用先を開く確認が要ります。</p></details><details><summary>全文を確認する時間がない場合はどうしますか？</summary><p>数字・日付・固有名詞の3点だけを抜き出して確かめてください。外れたら困る場所への集中が現実的な手順です。</p></details><details><summary>間違いを見つけたら、どう直させますか？</summary><p>正解が書かれた公式資料を渡して答え直させるか、その文を削ってください。聞き直しだけでは同じ誤りが返る場合があります。</p></details><details><summary>アイデア出しでも確認は要りますか？</summary><p>正解が1つに決まらない作業では影響は小さくなります。数字と名前を事実として使う段階で確認してください。</p></details><h2>関連ガイド</h2><div class="cards"><div class="card"><a href="/guides/ai-rirekisho/">AI履歴書は自己PRの添削から｜そのまま出さない書き直しの順番</a></div><div class="card"><a href="/guides/notebooklm-howto/">NotebookLMの使い方は資料を入れて質問から｜無料で試す要約と音声解説</a></div><div class="card"><a href="/guides/ai-shikaku-study/">AI資格勉強は問題作成から｜一問一答と苦手復習の回し方</a></div></div><div class="cta-box"><p>AI活用を仕組みとして回したい方は、末尾のこちらが本編です。</p><a class="cta" data-cta="muse" href="https://note.com/fresh_okapi3816/n/ne983a43d8508?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=chatgpt-uso" target="_blank" rel="noopener">Muse活用完全ガイド（¥980）</a></div><p><a href="/guides/">詰まり解決ガイド一覧へ戻る</a>／<a href="/note-guide/">有料記事ガイド</a></p></main>
+<footer class="site"><p>AI活用ナビ（運営：オカピ研究所）｜最終確認日：2026年12月19日</p>
+<p><a href="/about/">運営について</a>／<a href="/note-guide/">有料記事ガイド</a>／<a class="cta" data-cta="magazine" href="https://note.com/fresh_okapi3816/m/m942e5eb12af0?utm_source=ai-katsuyo-navi&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener">noteマガジン「AI活用」</a></p>
+<p>料金・機能は各社の公式ページで申し込み前にご確認ください。順位や成果を保証するものではありません。</p></footer>
+
+<script>
+document.querySelectorAll('a[data-cta]').forEach(function(a){a.addEventListener('click',function(){
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:'note_cta_click',cta:a.dataset.cta,page:location.pathname});
+  if(typeof gtag==='function'){gtag('event','note_cta_click',{cta:a.dataset.cta,page_path:location.pathname});}
+});});
+</script>
+</body></html>

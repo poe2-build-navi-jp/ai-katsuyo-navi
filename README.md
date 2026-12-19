@@ -8,8 +8,8 @@
 
 ## 構成
 
-- `build.py` — 静的サイト生成スクリプト（ページ内容はここに集約）
-- `site/` — 生成物（デプロイ対象）
+- `build.py` — 静的サイト生成スクリプト。追加ガイドは `extra_part*.py`／`next10_part*.py`／`long_part*.py` に分割
+- `site/` — 生成物（デプロイ対象、2026-12-19時点で68ページ）
 
 ## ビルドとデプロイ
 
@@ -23,5 +23,5 @@ python3 ~/workspace/custom-connectors/custom.cloudflare/bin/cf-wrangler.py pages
 
 - ガイド追加は週3本目安。Search Consoleで表示が出た近接キーワードを増産する。
 - ハブ・料金表は月1回見直し、確認日を更新する。
-- 導線計測はGA4イベント `note_cta_click`＋UTM（utm_source=ai-katsuyo-navi）。GA4プロパティ作成とタグ設置、Search Console登録は未実施（GSC: okapi.researchinstitute@gmail.com／GA4: alones_aqua@icloud.com の既存の使い分け）。
+- 導線計測はGA4イベント `note_cta_click`＋UTM（utm_source=ai-katsuyo-navi）。GA4プロパティ 570991787／測定ID `G-5WHCL02Z3Y` のタグを全68ページに設置済み（2026-12-19、build.py の `GA_TAG`、GA4: alones_aqua@icloud.com）。Search Consoleは soykururu143@gmail.com で登録しサイトマップ送信済み（2026-12-19。送信直後は「取得できませんでした」で、公開中の sitemap.xml 68件と robots.txt の Sitemap 行は正常なためGoogle側の処理待ち）。
 - 順位・PV・売上は保証しない。着手後30日でSearch Consoleの表示数を見て増産／停止を判断する。
