@@ -20,6 +20,12 @@ from fukugyo2_part1 import NEW_GUIDES as FUKUGYO2_1
 from fukugyo2_part2 import NEW_GUIDES as FUKUGYO2_2
 from fukugyo2_part3 import NEW_GUIDES as FUKUGYO2_3
 from fukugyo2_part4 import NEW_GUIDES as FUKUGYO2_4
+from kw_part1 import NEW_GUIDES as KW_1
+from kw_part2 import NEW_GUIDES as KW_2
+from kw_part3 import NEW_GUIDES as KW_3
+from kw2_part1 import NEW_GUIDES as KW2_1
+from kw2_part2 import NEW_GUIDES as KW2_2
+from kw2_part3 import NEW_GUIDES as KW2_3
 EXTRA = {}
 for _d in (EXTRA_1, EXTRA_2, EXTRA_3, EXTRA_4): EXTRA.update(_d)
 
@@ -704,7 +710,7 @@ GUIDES = [
 ('note-free-part', 'note無料部分の書き方と有料ラインの切り方｜判断材料は渡し、手順は有料へ', 'note有料記事の無料部分の書き方。有料ライン（有料エリア設定）の切り位置、無料で渡す範囲と有料に残す範囲の分け方。', '答え：無料部分では「読者の詰まり」と「判断材料」を渡し、有料ラインは手順の本体の手前で切ってください。無料で全部説明すると買う理由が消え、早すぎる切り方は不信感を生みます。', [('無料部分の役割は、売り込みではなく判断材料です', '読者は無料部分で「この記事は自分の詰まりに答えているか」「この先に手順があるか」を判断します。冒頭で詰まりを言語化し、全体の地図（何が分かるか）を渡してください。煽り文句より、目次と到達点の明示の方が購入につながります。'), ('有料ラインは「手順の本体の手前」で切ってください', '切る位置の目安は、判断材料を渡し終えた直後、具体的な手順・数字の表・テンプレートが始まる手前です。無料部分が短すぎると中身が見えず、長すぎると手順まで渡してしまいます。切った直後の見出しが「この先で手に入るもの」になっているか確認してください。'), ('価格の納得感は、無料部分で作ってください', '読者は価格そのものより、払う理由が分かるかどうかで決めます。無料部分の末尾で、有料範囲に入っている手順・表・型を具体的に列挙してください。「詳しくは有料で」だけでは理由になりません。列挙が具体的なほど、価格は判断しやすくなります。')], 'note有料記事の無料部分を点検してください。\n観点：1）冒頭で読者の詰まりが言語化されているか 2）判断材料が渡されているか 3）有料ラインの直後に、手に入るものが具体的に列挙されているか\n指摘は場所と理由を添えてください。\n無料部分：（貼る）', 'onegai', [('無料部分はどれくらい書けばいいですか？', '詰まりの言語化と判断材料が渡せる長さです。手順まで書き始めたら切り位置を疑ってください。'), ('有料ラインは後から動かせますか？', '編集で位置を変えられます。動かした後は、無料部分の末尾の列挙と合っているか確認してください。'), ('目次は無料部分に入れるべきですか？', '入れてください。全体の地図が見えることが、購入判断の材料になります。')]),
 ('smartphone-only', '生成AIはスマホだけで使える｜アプリ選びと最初の仕事の任せ方', '生成AIをスマホだけで使う方法。公式アプリの見分け方、無料で始める順番、個人情報を入れないための準備と最初の依頼文。', '答え：生成AIはスマホだけで使えます。各社の公式サイトから案内されているアプリを入れ、最初は返信文か要約のように答え合わせできる仕事を1つ任せてください。', [('アプリは公式サイトの案内から入れてください', 'ストア内検索や広告には、似た名前の別アプリが混ざることがあります。使いたいAIの公式サイトを開き、そこにあるアプリ案内からストアへ進んでください。開発元名が公式の会社名と一致するかも合わせて確認すると、偽アプリを避けやすくなります。'), ('最初の仕事は、答え合わせできるものにしてください', '返信文の下書き、短い文章の要約、言い換えのように、自分で良し悪しを判断できる仕事から始めてください。調べものに使うときは、出典を開いて確認する前提にします。うまくいった依頼文はメモアプリに保存し、次回は中身だけ差し替えて使い回してください。'), ('送る前の準備を先に決めてください', '名前・会社名・住所などの個人情報は入れず、勤務先・役職・時期のような条件の組み合わせもぼかしてください。スクリーンショットを送るときは、通知やタブのタイトルなど画面の端っこの写り込みを先に見てください。個人情報保護委員会も、生成AIへ個人情報を入力する際の注意を呼びかけています（出典：<a href="https://www.ppc.go.jp/files/pdf/230602_alert_generative_AI_service.pdf" target="_blank" rel="noopener">個人情報保護委員会「生成AIサービスの利用に関する注意喚起等」</a>）。')], 'スマホで生成AIを使い始めたばかりです。次の返信文の下書きを作ってください。\n相手：（関係）\n目的：（一番伝えたいこと）\n条件：（譲れないこと）\n文体：丁寧だが堅すぎない\n元の文：（個人情報を消して貼る）', 'privacy', [('パソコンがなくても困りませんか？', '相談・下書き・要約はスマホで十分です。長い資料仕事が増えたらパソコンも併用してください。'), ('無料でどこまで使えますか？', '無料版で日常の相談は始められます。上限に当たる頻度が増えてから有料を検討してください。'), ('どのAIを選べばいいですか？', 'まず1つを公式アプリで試し、返信文と要約で相性を見てください。比べるのはその後で構いません。')]),
 ]
-GUIDES += NEW10_1 + NEW10_2 + NEW10_3 + LONG_1 + LONG_2 + LONG_3 + FUKUGYO_1 + FUKUGYO_2 + FUKUGYO_3 + FUKUGYO_4 + FUKUGYO2_1 + FUKUGYO2_2 + FUKUGYO2_3 + FUKUGYO2_4
+GUIDES += NEW10_1 + NEW10_2 + NEW10_3 + LONG_1 + LONG_2 + LONG_3 + FUKUGYO_1 + FUKUGYO_2 + FUKUGYO_3 + FUKUGYO_4 + FUKUGYO2_1 + FUKUGYO2_2 + FUKUGYO2_3 + FUKUGYO2_4 + KW_1 + KW_2 + KW_3 + KW2_1 + KW2_2 + KW2_3
 
 PROOF_LINE = "運営者の実測：noteフォロワー48人でも、直近1ヶ月PV42,936・売上8,820円・購入13件（11月4件／12月9件）。この導線と型を、有料記事で手順まで公開しています。"
 
@@ -755,6 +761,8 @@ CLUSTERS = [
  ["coconala-ai-start","crowdworks-ai","prompt-note-sale","ai-image-sell","line-stamp-ai","sns-daiko-ai","ai-video-sidejob","ai-blog-sidejob","ai-ebook-kindle","ai-youtube-sidejob"],
  ["ai-sidejob-shufu","ai-sidejob-ikuji","ai-sidejob-40dai50dai","ai-sidejob-student","ai-sidejob-senior","ai-sidejob-skillnashi","ai-sidejob-company-time","ai-sidejob-company","sidejob-smartphone-jobs"],
  ["ai-sidejob-tsuzukanai","ai-output-sonomama","ai-job-riyokahi","ai-sidejob-sagi-soudan","ai-sidejob-ayashii","sidejob-first-job","ai-sidejob-3man","ai-sidejob-10man","ai-sidejob-1man","ai-sidejob-5man"],
+ ["chatgpt-login-ryokin","chatgpt-kaiyaku-rireki","chatgpt-onsei-kaiwa","chatgpt-kikensei","claude-code-howto","claude-ryokin-seigen","claude-project","claude-artifact","claude-gazou-dekinai","claude-kaiyaku-shogyo"],
+ ["muse-howto-beginner","muse-free-ryokin","muse-chatgpt-chigai","muse-agent-jidouka","ai-compare-3","claude-howto","chatgpt-start-free","free-vs-paid"],
  ["note-nesage-kaidan","note-title-kata","note-urenai","note-follower","note-free-part","prompt-note-sale"],
  ["ai-shohin-setsumei","ai-youtube-script","ai-sns-toukou-10","ai-thumbnail-daiko","ai-banner-canva","ai-icon-coconala","line-stamp-urenai","ai-goods-zaikonashi","ai-narration-daiko","jimototenpo-sns"],
  ["ai-blog-affiliate","ai-article-ryosan","booth-ai-hyoji","notion-template-sale","excel-template-sale","lancers-ai","ai-blog-sidejob","coconala-ai-start","crowdworks-ai"],
