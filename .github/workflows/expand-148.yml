@@ -1,0 +1,46 @@
+name: expand-148
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gemunao
+      - name: Expand zip to repository root
+        run: |
+          set -eux
+          ZIP="ai-katsuyo-navi-148pages-20261222.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/expand148
+          mkdir -p /tmp/expand148
+          unzip -q -o "$ZIP" -d /tmp/expand148
+          SRC=/tmp/expand148
+          COUNT=$(find "$SRC" -mindepth 1 -maxdepth 1 ! -name '__MACOSX' | wc -l)
+          if [ "$COUNT" -eq 1 ]; then
+            ONLY=$(find "$SRC" -mindepth 1 -maxdepth 1 ! -name '__MACOSX' -print -quit)
+            if [ -d "$ONLY" ] && { [ -d "$ONLY/site" ] || [ -f "$ONLY/build.py" ] || [ -f "$ONLY/README.md" ]; }; then
+              SRC="$ONLY"
+            fi
+          fi
+          echo "Source dir: $SRC"
+          ls -la "$SRC"
+          if [ -f site/googlee07fe73b9f8e1428.html ]; then cp site/googlee07fe73b9f8e1428.html /tmp/google-verify.html; fi
+          rsync -a --exclude='.git/' --exclude='__MACOSX/' --exclude='.DS_Store' --exclude='ai-katsuyo-navi-148pages-20261222.zip' --exclude='.github/workflows/expand-148.yml' "$SRC"/ ./
+          if [ -f /tmp/google-verify.html ]; then mkdir -p site; cp /tmp/google-verify.html site/googlee07fe73b9f8e1428.html; fi
+          rm -rf __MACOSX
+          rm -f "$ZIP" .github/workflows/expand-148.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          echo "Sitemap loc count:"
+          grep -c '<loc>' site/sitemap.xml || true
+          ls -l site/googlee07fe73b9f8e1428.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "AI活用ナビ148ページ版を反映（27記事追加）"
+          git push origin HEAD:gemunao
